@@ -245,7 +245,7 @@
 </div>
 
 <script>
-const APPS_SCRIPT_URL = 'https://script.google.com/a/macros/spoton.com/s/AKfycbyceJ9LXnaFbUV9kJ-azR86TesCrV9ZcA2WtfkLLDUW5PSj94Oe9Ot4sUBbmxnQxHiv/exec';
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyceJ9LXnaFbUV9kJ-azR86TesCrV9ZcA2WtfkLLDUW5PSj94Oe9Ot4sUBbmxnQxHiv/exec';
 
 
 
@@ -298,8 +298,8 @@ async function fetchData() {
   errorBanner.style.display = 'none';
 
   try {
-    const res = await fetch(APPS_SCRIPT_URL);
-    if (!res.ok) throw new Error('Network response not ok');
+    const res = await fetch(APPS_SCRIPT_URL, { redirect: 'follow' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const json = await res.json();
     data = json.map(parseSheetRow).filter(r => r.designer && !isNaN(r.date));
     designers = [...new Set(data.map(d => d.designer))].sort();
@@ -308,7 +308,7 @@ async function fetchData() {
     render();
   } catch (e) {
     console.error('Fetch failed:', e);
-    errorBanner.textContent = 'Could not load data from Google Sheets. Check your connection or Apps Script deployment.';
+    errorBanner.textContent = `Could not load data: ${e.message}. Check your Apps Script is deployed with "Anyone" access and try refreshing.`;
     errorBanner.style.display = 'block';
     document.getElementById('dateRange').textContent = 'Unable to load data';
   } finally {

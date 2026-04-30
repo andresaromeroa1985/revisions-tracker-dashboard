@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WDD Revisions Tracker — SpotOn</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Poppins', sans-serif; background: #f4f7fa; color: #0a091b; min-height: 100vh; }
+
+  /* Topbar */
+  .topbar { height: 56px; background: #0d0a2e; display: flex; align-items: center; padding: 0 24px; gap: 12px; position: sticky; top: 0; z-index: 100; }
+  .topbar-logo { display: flex; align-items: center; gap: 10px; }
+  .topbar-title { color: #ffffff; font-size: 16px; font-weight: 600; }
+  .topbar-divider { width: 1px; height: 20px; background: rgba(255,255,255,0.2); margin: 0 4px; }
+  .topbar-subtitle { color: rgba(255,255,255,0.5); font-size: 14px; font-weight: 400; }
+
+  /* Layout */
+  .layout { display: flex; min-height: calc(100vh - 56px); }
+  .sidebar { width: 64px; background: #ffffff; border-right: 1px solid #e2e9f3; flex-shrink: 0; }
+  .main { flex: 1; padding: 32px; max-width: 1040px; }
+
+  /* Page header */
+  .breadcrumb { font-size: 14px; font-weight: 500; color: #2d71e8; margin-bottom: 8px; }
+  .page-title { font-size: 24px; font-weight: 600; color: #0a091b; margin-bottom: 4px; }
+  .page-sub { font-size: 14px; color: #637ca8; margin-bottom: 24px; }
+
+  /* Filter bar */
+  .filter-bar { background: #ffffff; border: 1px solid #e2e9f3; border-radius: 12px; padding: 16px 20px; margin-bottom: 24px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .filter-bar label { font-size: 12px; font-weight: 500; color: #637ca8; display: block; margin-bottom: 4px; }
+  .filter-group { display: flex; flex-direction: column; }
+  select, input[type="text"] {
+    height: 40px; border: 1px solid #d0d9e8; border-radius: 96px; padding: 0 16px;
+    font-family: 'Poppins', sans-serif; font-size: 14px; color: #0a091b;
+    background: #ffffff; appearance: none; cursor: pointer; outline: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23637ca8' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 12px center; padding-right: 36px;
+    min-width: 160px;
+  }
+  input[type="text"] { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23637ca8' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E"); padding-right: 16px; padding-left: 16px; }
+  select:hover, input:hover { border-color: #637ca8; }
+  select:focus, input:focus { border-color: #2d71e8; box-shadow: 0 0 0 3px rgba(45,113,232,0.12); }
+  .filter-reset { height: 40px; border: 1px solid #d0d9e8; border-radius: 96px; padding: 0 20px; background: #ffffff; font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 500; color: #637ca8; cursor: pointer; transition: all 0.15s; white-space: nowrap; }
+  .filter-reset:hover { border-color: #637ca8; background: #f4f7fa; color: #3b4a68; }
+
+  /* Metric cards */
+  .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 24px; }
+  .metric-card { background: #ffffff; border: 1px solid #e2e9f3; border-radius: 12px; padding: 16px 20px; }
+  .metric-label { font-size: 12px; font-weight: 500; color: #637ca8; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+  .metric-value { font-size: 28px; font-weight: 600; color: #0a091b; line-height: 1; }
+  .metric-card.accent { border-left: 3px solid #2d71e8; }
+
+  /* Charts row */
+  .charts-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+  .card { background: #ffffff; border: 1px solid #e2e9f3; border-radius: 24px; padding: 24px; }
+  .card-title { font-size: 12px; font-weight: 600; color: #637ca8; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 16px; }
+
+  /* Designer bars */
+  .designer-row { margin-bottom: 12px; }
+  .designer-row:last-child { margin-bottom: 0; }
+  .designer-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+  .designer-name { font-size: 13px; font-weight: 500; color: #0a091b; }
+  .designer-counts { font-size: 12px; color: #637ca8; display: flex; gap: 8px; }
+  .count-imp { color: #2d71e8; font-weight: 500; }
+  .count-sup { color: #12b76a; font-weight: 500; }
+  .bar-track { height: 8px; background: #f4f7fa; border-radius: 96px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 96px; transition: width 0.4s ease; }
+
+  /* Pills */
+  .pill { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 96px; font-size: 12px; font-weight: 500; }
+  .pill-imp { background: #eff5ff; color: #2d71e8; }
+  .pill-sup { background: #ecfdf3; color: #027a48; }
+  .pill-menu-yes { background: #fffaeb; color: #b54708; }
+  .pill-menu-no { background: #f4f7fa; color: #637ca8; }
+
+  /* Table */
+  .table-card { background: #ffffff; border: 1px solid #e2e9f3; border-radius: 24px; padding: 24px; }
+  .table-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  .table-scroll { overflow-y: auto; max-height: 380px; border-radius: 12px; border: 1px solid #e2e9f3; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  thead th { position: sticky; top: 0; background: #f4f7fa; padding: 10px 14px; text-align: left; font-size: 11px; font-weight: 600; color: #637ca8; text-transform: uppercase; letter-spacing: 0.06em; border-bottom: 1px solid #e2e9f3; white-space: nowrap; z-index: 1; }
+  tbody td { padding: 11px 14px; border-bottom: 1px solid #e2e9f3; color: #0a091b; vertical-align: middle; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover td { background: #f4f7fa; }
+  .row-count { font-size: 13px; color: #637ca8; }
+
+  /* Avatar */
+  .avatar { width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; flex-shrink: 0; }
+  .designer-cell { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+
+  /* Avatar colors */
+  .av-eder   { background: #eff5ff; color: #2d71e8; }
+  .av-marco  { background: #ecfdf3; color: #027a48; }
+  .av-miriam { background: #fffaeb; color: #b54708; }
+  .av-diego  { background: #fef3f2; color: #d92d20; }
+  .av-javier { background: #e8dff5; color: #6941c6; }
+  .av-plinio { background: #f4f7fa; color: #3b4a68; }
+
+  /* Responsive */
+  @media (max-width: 720px) {
+    .charts-row { grid-template-columns: 1fr; }
+    .main { padding: 16px; }
+    .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- Topbar -->
+<header class="topbar">
+  <div class="topbar-logo">
+    <svg viewBox="0 0 24 24" fill="white" fill-rule="evenodd" xmlns="http://www.w3.org/2000/svg" style="width:24px;height:24px;"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 5.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Z"/></svg>
+    <span class="topbar-title">SpotOn</span>
+  </div>
+  <div class="topbar-divider"></div>
+  <span class="topbar-subtitle">WDD Revisions Tracker</span>
+</header>
+
+<div class="layout">
+  <nav class="sidebar"></nav>
+
+  <main class="main">
+    <p class="breadcrumb">Website Design & Development</p>
+    <h1 class="page-title">Revisions tracker</h1>
+    <p class="page-sub" id="dateRange">Loading...</p>
+
+    <!-- Filters -->
+    <div class="filter-bar">
+      <div class="filter-group">
+        <label>Designer</label>
+        <select id="filterDesigner"><option value="all">All designers</option></select>
+      </div>
+      <div class="filter-group">
+        <label>Type</label>
+        <select id="filterType">
+          <option value="all">All types</option>
+          <option value="Implementation">Implementation</option>
+          <option value="Support">Support</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Date range</label>
+        <select id="filterDate">
+          <option value="all">All time</option>
+          <option value="week">Last 7 days</option>
+          <option value="month">This month</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Menu update</label>
+        <select id="filterMenu">
+          <option value="all">Any</option>
+          <option value="Yes">Yes</option>
+          <option value="No">No</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Search business</label>
+        <input type="text" id="searchInput" placeholder="Type to search...">
+      </div>
+      <div class="filter-group" style="justify-content: flex-end; margin-top: auto;">
+        <button class="filter-reset" onclick="resetFilters()">Reset filters</button>
+      </div>
+    </div>
+
+    <!-- Metrics -->
+    <div class="metrics-grid">
+      <div class="metric-card accent">
+        <p class="metric-label">Total revisions</p>
+        <p class="metric-value" id="mTotal">—</p>
+      </div>
+      <div class="metric-card">
+        <p class="metric-label">Implementation</p>
+        <p class="metric-value" id="mImp" style="color:#2d71e8;">—</p>
+      </div>
+      <div class="metric-card">
+        <p class="metric-label">Support</p>
+        <p class="metric-value" id="mSup" style="color:#12b76a;">—</p>
+      </div>
+      <div class="metric-card">
+        <p class="metric-label">Menu updates</p>
+        <p class="metric-value" id="mMenu" style="color:#f79009;">—</p>
+      </div>
+      <div class="metric-card">
+        <p class="metric-label">Designers active</p>
+        <p class="metric-value" id="mDes">—</p>
+      </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="charts-row">
+      <div class="card">
+        <p class="card-title">By designer</p>
+        <div id="designerBars"></div>
+      </div>
+      <div class="card">
+        <p class="card-title">Daily volume</p>
+        <div style="position:relative;height:220px;">
+          <canvas id="volumeChart" role="img" aria-label="Daily revision volume bar chart">Daily revisions by date.</canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="table-card">
+      <div class="table-header">
+        <p class="card-title" style="margin-bottom:0;">Revision log</p>
+        <span class="row-count" id="rowCount"></span>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Designer</th>
+              <th>Business</th>
+              <th>Type</th>
+              <th>Menu update</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+const RAW = [
+  ["@Eder Moreno","Fear and Cloathing","No","Implementation","Apr 14, 2026, 6:17:26 PM"],
+  ["@Eder Moreno","Tap & Tails","No","Implementation","Apr 14, 2026, 6:47:06 PM"],
+  ["@Eder Moreno","FLBC Pubhouse","No","Implementation","Apr 14, 2026, 7:01:35 PM"],
+  ["@Eder Moreno","Wake Up","Yes","Implementation","Apr 14, 2026, 7:50:19 PM"],
+  ["@Eder Moreno","The Upper Crust","No","Implementation","Apr 14, 2026, 10:02:31 PM"],
+  ["@Eder Moreno","Smoke Chemistry Restaurant & Lounge","No","Support","Apr 14, 2026, 10:07:12 PM"],
+  ["@Eder Moreno","Oaxaca Margarita Bar & Grill","Yes","Support","Apr 14, 2026, 10:21:01 PM"],
+  ["@Marco Garcia","The Upper Crust","No","Implementation","Apr 15, 2026, 1:57:35 PM"],
+  ["@Marco Garcia","Taqueria La Estrella","Yes","Support","Apr 15, 2026, 2:01:29 PM"],
+  ["@Marco Garcia","Coastal Chop House","Yes","Support","Apr 15, 2026, 2:15:29 PM"],
+  ["@Marco Garcia","dough.cheese.sauce","No","Support","Apr 15, 2026, 2:20:37 PM"],
+  ["@Marco Garcia","Crave","Yes","Support","Apr 15, 2026, 2:26:11 PM"],
+  ["@Marco Garcia","Cafe Mia Brew Bar & Bistro","No","Implementation","Apr 15, 2026, 4:10:40 PM"],
+  ["@Marco Garcia","FLBC Pubhouse","No","Support","Apr 15, 2026, 4:19:17 PM"],
+  ["@Marco Garcia","Corner Cafe Zebulon","Yes","Support","Apr 15, 2026, 4:38:00 PM"],
+  ["@Marco Garcia","Le Voltaire","No","Implementation","Apr 15, 2026, 5:05:04 PM"],
+  ["@Marco Garcia","Drugstore Cowboy","Yes","Support","Apr 15, 2026, 5:34:44 PM"],
+  ["@Marco Garcia","Oaxaca Margarita Bar & Grill","Yes","Support","Apr 15, 2026, 5:38:53 PM"],
+  ["@Marco Garcia","Blondies Route 66","Yes","Support","Apr 15, 2026, 5:45:05 PM"],
+  ["@Marco Garcia","Desert Oak Barbecue","No","Implementation","Apr 15, 2026, 6:14:12 PM"],
+  ["@Marco Garcia","Harbor Steak House","No","Support","Apr 15, 2026, 6:24:32 PM"],
+  ["@Marco Garcia","Ozzi's Pizza","Yes","Support","Apr 15, 2026, 6:33:36 PM"],
+  ["@Marco Garcia","Poke City - Cambridge","No","Implementation","Apr 15, 2026, 6:37:36 PM"],
+  ["@Marco Garcia","Tillys Pizzeria","No","Support","Apr 15, 2026, 6:43:49 PM"],
+  ["@Marco Garcia","Sliced.","Yes","Support","Apr 15, 2026, 6:50:59 PM"],
+  ["@Marco Garcia","Take Thai","Yes","Support","Apr 15, 2026, 7:10:00 PM"],
+  ["@Marco Garcia","The Scratch Kitchen","No","Support","Apr 15, 2026, 7:25:15 PM"],
+  ["@Marco Garcia","Snapperz Grill & Steam Bar","No","Support","Apr 15, 2026, 7:44:15 PM"],
+  ["@Marco Garcia","Daylight Donuts","No","Implementation","Apr 15, 2026, 8:14:49 PM"],
+  ["@Marco Garcia","FLBC Pubhouse","No","Support","Apr 15, 2026, 8:17:06 PM"],
+  ["@Marco Garcia","The Ruby Rose","No","Support","Apr 15, 2026, 8:23:46 PM"],
+  ["@Marco Garcia","Zio Joes Pizza","No","Support","Apr 15, 2026, 8:29:32 PM"],
+  ["@Marco Garcia","Chubby Ninja's Moving Company","No","Support","Apr 15, 2026, 9:10:04 PM"],
+  ["@Marco Garcia","Capital Region Ahepa","No","Support","Apr 15, 2026, 9:17:15 PM"],
+  ["@Marco Garcia","Harbor Steak House","No","Support","Apr 15, 2026, 9:35:04 PM"],
+  ["@Marco Garcia","Poinciana Sprewell International Ministries","No","Support","Apr 15, 2026, 9:39:45 PM"],
+  ["@Marco Garcia","MOMO Kitchen","No","Support","Apr 15, 2026, 9:43:57 PM"],
+  ["@Marco Garcia","Wake Up","Yes","Support","Apr 15, 2026, 9:50:20 PM"],
+  ["@Miriam Galindo","Poke City - Cambridge","No","Implementation","Apr 16, 2026, 3:03:11 PM"],
+  ["@Miriam Galindo","Jardin Corona","No","Implementation","Apr 16, 2026, 4:12:34 PM"],
+  ["@Miriam Galindo","Gigi's Italian Kitchen","No","Implementation","Apr 16, 2026, 4:14:13 PM"],
+  ["@Miriam Galindo","Bigfoot Pizza","No","Implementation","Apr 16, 2026, 4:49:41 PM"],
+  ["@Miriam Galindo","The Local Table and Bar","No","Support","Apr 16, 2026, 4:51:54 PM"],
+  ["@Miriam Galindo","Papapavlos Lodi","No","Support","Apr 16, 2026, 4:55:42 PM"],
+  ["@Miriam Galindo","New York Ruben's","Yes","Support","Apr 16, 2026, 4:58:10 PM"],
+  ["@Miriam Galindo","Del Monte Grill & Cafe","Yes","Support","Apr 16, 2026, 6:05:13 PM"],
+  ["@Miriam Galindo","Capitol Hill Vision","No","Support","Apr 16, 2026, 6:11:03 PM"],
+  ["@Miriam Galindo","Capital Region Ahepa","No","Support","Apr 16, 2026, 6:17:16 PM"],
+  ["@Miriam Galindo","Hansik","Yes","Support","Apr 16, 2026, 6:26:25 PM"],
+  ["@Miriam Galindo","CPE Plus LLC","No","Support","Apr 16, 2026, 6:34:15 PM"],
+  ["@Miriam Galindo","FLBC Pubhouse","No","Support","Apr 16, 2026, 6:55:39 PM"],
+  ["@Miriam Galindo","Country Wings- Phenix City","No","Support","Apr 16, 2026, 7:13:11 PM"],
+  ["@Miriam Galindo","FLBC Pubhouse","No","Support","Apr 16, 2026, 8:34:45 PM"],
+  ["@Miriam Galindo","Tap & Tails","No","Implementation","Apr 16, 2026, 8:53:45 PM"],
+  ["@Miriam Galindo","Capital Region Ahepa","No","Support","Apr 16, 2026, 9:08:56 PM"],
+  ["@Miriam Galindo","The Backyard Tavern","No","Support","Apr 16, 2026, 9:19:13 PM"],
+  ["@Miriam Galindo","Donoli's","No","Support","Apr 16, 2026, 9:52:51 PM"],
+  ["@Diego Diaz","Jardin Corona","No","Implementation","Apr 17, 2026, 1:01:27 PM"],
+  ["@Diego Diaz","Cafe Mia Brew Bar & Bistro","No","Implementation","Apr 17, 2026, 1:21:45 PM"],
+  ["@Diego Diaz","Poke City","No","Implementation","Apr 17, 2026, 1:32:52 PM"],
+  ["@Diego Diaz","El Tocayo Birrieria Estilo Tijuana Hesperia #1","No","Implementation","Apr 17, 2026, 1:48:03 PM"],
+  ["@Diego Diaz","Phils Chicken House","Yes","Support","Apr 17, 2026, 2:14:35 PM"],
+  ["@Diego Diaz","Soul Ties","No","Support","Apr 17, 2026, 2:20:57 PM"],
+  ["@Diego Diaz","Beirut Cafe: Lebanese Cuisine & Farr Better Ice Cream","Yes","Support","Apr 17, 2026, 4:02:25 PM"],
+  ["@Diego Diaz","Carmelita's Mexican Restaurant","Yes","Implementation","Apr 17, 2026, 4:36:48 PM"],
+  ["@Diego Diaz","Thirsty Turtle Bar and Grill","No","Implementation","Apr 17, 2026, 5:33:19 PM"],
+  ["@Diego Diaz","Taco Temple","No","Support","Apr 17, 2026, 5:52:32 PM"],
+  ["@Diego Diaz","La Bou Bakery & Cafe - Elk Grove","No","Implementation","Apr 17, 2026, 6:36:43 PM"],
+  ["@Diego Diaz","Taco Street at Gibson Mill Market","No","Implementation","Apr 17, 2026, 8:57:04 PM"],
+  ["@Marco Garcia","Tokyo Sushi & BBQ","No","Support","Apr 17, 2026, 11:50:29 PM"],
+  ["@Javier Perez","Tap & Tails","Yes","Implementation","Apr 18, 2026, 1:42:49 PM"],
+  ["@Javier Perez","Jardin Corona","No","Implementation","Apr 18, 2026, 2:19:49 PM"],
+  ["@Javier Perez","Thai Wow","No","Implementation","Apr 18, 2026, 3:12:54 PM"],
+  ["@Javier Perez","Soul Ties","No","Support","Apr 18, 2026, 3:19:34 PM"],
+  ["@Javier Perez","The Stadium Bar & Grill","Yes","Support","Apr 18, 2026, 5:04:16 PM"],
+  ["@Javier Perez","A Bite of Belgium","No","Support","Apr 18, 2026, 6:34:27 PM"],
+  ["@Javier Perez","Smoke Chemistry Restaurant & Lounge","Yes","Support","Apr 18, 2026, 6:36:29 PM"],
+  ["@Javier Perez","dough.cheese.sauce","No","Support","Apr 18, 2026, 6:59:21 PM"],
+  ["@Javier Perez","Dreo","No","Support","Apr 18, 2026, 7:16:13 PM"],
+  ["@Javier Perez","Brundavan Tracy","No","Implementation","Apr 18, 2026, 8:14:54 PM"],
+  ["@Javier Perez","Tillys Pizzeria","No","Support","Apr 18, 2026, 8:17:41 PM"],
+  ["@Javier Perez","Castaneda's Mexican Food - Hesperia","No","Support","Apr 18, 2026, 8:36:53 PM"],
+  ["@Javier Perez","Your Homestyle Fashion","No","Support","Apr 18, 2026, 8:43:27 PM"],
+  ["@Javier Perez","Waller's on the Lake","No","Support","Apr 18, 2026, 8:58:20 PM"],
+  ["@Javier Perez","Sliced.","No","Support","Apr 18, 2026, 9:13:40 PM"],
+  ["@Javier Perez","Padrino's Mexican Restaurant","No","Support","Apr 18, 2026, 9:17:40 PM"],
+  ["@Javier Perez","Williams French Fries","No","Support","Apr 18, 2026, 9:37:59 PM"],
+  ["@Javier Perez","Tillys Pizzeria","No","Support","Apr 20, 2026, 2:02:41 PM"],
+  ["@Javier Perez","Venecia's Pizza","No","Support","Apr 20, 2026, 2:04:48 PM"],
+  ["@Javier Perez","Rubicon Restaurant","No","Support","Apr 20, 2026, 2:19:45 PM"],
+  ["@Javier Perez","Zio Joes Pizza","No","Support","Apr 20, 2026, 2:27:38 PM"],
+  ["@Javier Perez","Waller's on the Lake","No","Support","Apr 20, 2026, 2:34:42 PM"],
+  ["@Javier Perez","Capitol Hill Vision","No","Support","Apr 20, 2026, 2:43:08 PM"],
+  ["@Javier Perez","A Bite of Belgium","No","Support","Apr 20, 2026, 2:58:08 PM"],
+  ["@Javier Perez","Soul Ties","No","Support","Apr 20, 2026, 3:02:40 PM"],
+  ["@Javier Perez","Tap & Tails","Yes","Implementation","Apr 20, 2026, 3:03:26 PM"],
+  ["@Javier Perez","El Tocayo Birrieria Estilo Tijuana Hesperia #1","No","Implementation","Apr 20, 2026, 3:23:24 PM"],
+  ["@Javier Perez","Poke City - Cambridge","No","Implementation","Apr 20, 2026, 7:47:55 PM"],
+  ["@Javier Perez","Cocky's Coop","No","Implementation","Apr 20, 2026, 7:54:23 PM"],
+  ["@Javier Perez","Margaritas North","No","Support","Apr 20, 2026, 8:22:10 PM"],
+  ["@Javier Perez","Capitol Hill Vision","No","Support","Apr 20, 2026, 8:45:44 PM"],
+  ["@Javier Perez","Cavaretta's Italian Deli","No","Implementation","Apr 20, 2026, 8:46:28 PM"],
+  ["@Plinio Ramirez","Cavaretta's Italian Deli","No","Support","Apr 21, 2026, 1:14:22 PM"],
+  ["@Plinio Ramirez","Dexter Queen","No","Implementation","Apr 21, 2026, 2:36:30 PM"],
+  ["@Plinio Ramirez","The Hearth","No","Implementation","Apr 21, 2026, 3:44:16 PM"],
+  ["@Plinio Ramirez","Tap & Tails","No","Implementation","Apr 21, 2026, 4:10:33 PM"],
+  ["@Plinio Ramirez","One Genny","No","Support","Apr 21, 2026, 4:34:02 PM"],
+  ["@Plinio Ramirez","The Crafthouse","No","Support","Apr 21, 2026, 5:20:03 PM"],
+  ["@Plinio Ramirez","Tillys Pizzeria","No","Support","Apr 21, 2026, 6:05:43 PM"],
+  ["@Plinio Ramirez","LM Cafe","No","Support","Apr 21, 2026, 6:46:38 PM"],
+  ["@Plinio Ramirez","riverwalkthai","No","Support","Apr 21, 2026, 7:14:06 PM"],
+  ["@Plinio Ramirez","Waller's on the Lake","Yes","Support","Apr 21, 2026, 8:10:21 PM"],
+  ["@Eder Moreno","Fear and Cloathing","No","Implementation","Apr 22, 2026, 2:09:43 PM"],
+  ["@Eder Moreno","The Beach Tiki Bar And Boil","No","Support","Apr 22, 2026, 2:55:27 PM"],
+  ["@Eder Moreno","McPhee's Grill","No","Support","Apr 22, 2026, 3:06:52 PM"],
+  ["@Eder Moreno","Waller's on the Lake","No","Support","Apr 22, 2026, 3:10:26 PM"],
+  ["@Eder Moreno","FLBC Pubhouse","No","Support","Apr 22, 2026, 3:23:45 PM"],
+  ["@Eder Moreno","Tequila's Family Mexican Restaurant","Yes","Support","Apr 22, 2026, 3:58:29 PM"],
+  ["@Eder Moreno","Slingerlands Station Deli and Pizza","Yes","Support","Apr 22, 2026, 4:33:20 PM"],
+  ["@Eder Moreno","Waller's on the Lake","Yes","Support","Apr 22, 2026, 4:53:26 PM"],
+  ["@Eder Moreno","Vino Del Mar","No","Support","Apr 22, 2026, 5:30:13 PM"],
+  ["@Eder Moreno","Oliver Perry's","Yes","Support","Apr 22, 2026, 5:44:03 PM"],
+  ["@Eder Moreno","Chiles Locos Mexican Food","Yes","Support","Apr 22, 2026, 7:05:11 PM"],
+  ["@Eder Moreno","LM Cafe","No","Support","Apr 22, 2026, 7:21:12 PM"],
+  ["@Eder Moreno","A Bite of Belgium","No","Support","Apr 22, 2026, 7:29:47 PM"],
+  ["@Eder Moreno","Whiskey Business","Yes","Support","Apr 22, 2026, 7:39:16 PM"],
+  ["@Eder Moreno","Jardin Corona","No","Implementation","Apr 22, 2026, 9:11:10 PM"],
+  ["@Eder Moreno","Paris Bistro","No","Support","Apr 22, 2026, 9:24:02 PM"],
+  ["@Eder Moreno","Dexter Queen","No","Implementation","Apr 22, 2026, 9:46:17 PM"],
+  ["@Eder Moreno","O'Dells Irish Pub","No","Support","Apr 22, 2026, 10:02:02 PM"],
+  ["@Eder Moreno","New York Pickle Deli","Yes","Support","Apr 22, 2026, 10:30:34 PM"],
+  ["@Marco Garcia","Fear and Cloathing","No","Implementation","Apr 23, 2026, 1:55:41 PM"],
+  ["@Marco Garcia","Blackberry Bistro","No","Implementation","Apr 23, 2026, 2:21:49 PM"],
+  ["@Marco Garcia","Oliver Perry's","Yes","Support","Apr 23, 2026, 2:31:54 PM"],
+  ["@Marco Garcia","Teriaki's 2","Yes","Support","Apr 23, 2026, 3:00:04 PM"],
+  ["@Marco Garcia","Aspen Restaurant","Yes","Support","Apr 23, 2026, 3:10:11 PM"],
+  ["@Marco Garcia","Fancy Gap Ventures","No","Support","Apr 23, 2026, 3:13:56 PM"],
+  ["@Marco Garcia","Franco's Latin Table","No","Support","Apr 23, 2026, 4:27:31 PM"],
+  ["@Marco Garcia","Harbor Steak House","No","Support","Apr 23, 2026, 5:03:28 PM"],
+  ["@Marco Garcia","Poinciana Sprewell International Ministries","No","Support","Apr 23, 2026, 5:10:20 PM"],
+  ["@Marco Garcia","Harbor Steak House","No","Support","Apr 23, 2026, 6:10:38 PM"],
+  ["@Marco Garcia","Smoke Chemistry Restaurant & Lounge","No","Support","Apr 23, 2026, 6:50:45 PM"],
+  ["@Marco Garcia","FLBC Pubhouse","No","Support","Apr 23, 2026, 6:56:45 PM"],
+  ["@Marco Garcia","The Ground Round","Yes","Support","Apr 23, 2026, 7:30:09 PM"],
+  ["@Marco Garcia","Whiskey Business","Yes","Support","Apr 23, 2026, 7:35:15 PM"],
+  ["@Marco Garcia","Soul Ties","Yes","Support","Apr 23, 2026, 7:43:46 PM"],
+  ["@Marco Garcia","FLBC Pubhouse","No","Support","Apr 23, 2026, 9:24:34 PM"],
+  ["@Miriam Galindo","Blackberry Bistro","No","Implementation","Apr 24, 2026, 3:03:38 PM"],
+  ["@Miriam Galindo","FLBC Pubhouse","No","Support","Apr 24, 2026, 3:11:17 PM"],
+  ["@Miriam Galindo","Drugstore Cowboy","Yes","Support","Apr 24, 2026, 3:15:41 PM"],
+  ["@Miriam Galindo","Trattoria Marcella","Yes","Support","Apr 24, 2026, 3:27:20 PM"],
+  ["@Miriam Galindo","Ross Educational Training Consulting","No","Support","Apr 24, 2026, 3:29:29 PM"],
+  ["@Miriam Galindo","Antonelli's Family Deli","Yes","Support","Apr 24, 2026, 3:36:00 PM"],
+  ["@Miriam Galindo","Luke's Pub & Steakhouse","No","Implementation","Apr 24, 2026, 5:49:32 PM"],
+  ["@Miriam Galindo","Capriccio Pizza and Italian Restaurant","No","Support","Apr 24, 2026, 5:54:51 PM"],
+  ["@Miriam Galindo","Crave","No","Support","Apr 24, 2026, 6:00:34 PM"],
+  ["@Miriam Galindo","Duke's Charbroiler","Yes","Implementation","Apr 24, 2026, 6:18:03 PM"],
+  ["@Miriam Galindo","Soul Ties","No","Support","Apr 24, 2026, 6:22:51 PM"],
+  ["@Miriam Galindo","CTDS Merced Truck School","No","Support","Apr 24, 2026, 6:46:25 PM"],
+  ["@Miriam Galindo","FLBC Pubhouse","No","Support","Apr 24, 2026, 6:53:38 PM"],
+  ["@Miriam Galindo","Tony's Brunch","Yes","Support","Apr 24, 2026, 6:59:53 PM"],
+  ["@Miriam Galindo","Luke's Pub & Steakhouse","No","Support","Apr 24, 2026, 9:17:27 PM"],
+  ["@Miriam Galindo","The Pub @ EAV","No","Implementation","Apr 24, 2026, 9:23:58 PM"],
+  ["@Miriam Galindo","Trattoria Marcella","Yes","Support","Apr 24, 2026, 9:28:42 PM"],
+  ["@Miriam Galindo","Trattoria Marcella","Yes","Support","Apr 24, 2026, 10:36:05 PM"],
+  ["@Plinio Ramirez","The Heart","No","Implementation","Apr 25, 2026, 1:02:22 PM"],
+  ["@Plinio Ramirez","Duke's Charbroiler","No","Implementation","Apr 25, 2026, 1:14:09 PM"],
+  ["@Plinio Ramirez","le-voltaire","Yes","Support","Apr 25, 2026, 1:18:51 PM"],
+  ["@Plinio Ramirez","Le Voltaire","Yes","Implementation","Apr 25, 2026, 1:35:53 PM"],
+  ["@Plinio Ramirez","williamsfrenchfries.com","No","Implementation","Apr 25, 2026, 2:51:09 PM"],
+  ["@Plinio Ramirez","Le Voltaire","No","Support","Apr 25, 2026, 2:51:44 PM"],
+  ["@Diego Diaz","Paris Bistro","Yes","Support","Apr 27, 2026, 1:02:33 PM"],
+  ["@Diego Diaz","Trattoria Marcella","Yes","Support","Apr 27, 2026, 1:23:36 PM"],
+  ["@Diego Diaz","Malones Tavern","No","Support","Apr 27, 2026, 1:32:20 PM"],
+  ["@Diego Diaz","Giuseppe's Pizzeria & Catering","Yes","Support","Apr 27, 2026, 2:05:55 PM"],
+  ["@Diego Diaz","The Stadium Bar & Grill","No","Support","Apr 27, 2026, 2:25:39 PM"],
+  ["@Diego Diaz","Brown's Country Kitchen","No","Support","Apr 27, 2026, 3:08:58 PM"],
+  ["@Diego Diaz","Time and Place","No","Support","Apr 27, 2026, 3:13:32 PM"],
+  ["@Diego Diaz","Zio Joes Pizza","No","Support","Apr 27, 2026, 3:40:03 PM"],
+  ["@Diego Diaz","Francesco's Ristorante Italiano","No","Support","Apr 27, 2026, 4:00:34 PM"],
+  ["@Diego Diaz","Honey & Challah Cafe","Yes","Implementation","Apr 27, 2026, 4:53:17 PM"],
+  ["@Diego Diaz","Primas Mexican Kitchen - Glenstone","Yes","Support","Apr 27, 2026, 6:35:15 PM"],
+  ["@Diego Diaz","Blue Crab Grill","No","Support","Apr 27, 2026, 6:57:42 PM"],
+  ["@Diego Diaz","The Hearth","No","Implementation","Apr 27, 2026, 8:49:38 PM"],
+  ["@Miriam Galindo","The Salty Pelican","No","Support","Apr 28, 2026, 3:00:06 PM"],
+  ["@Miriam Galindo","Crooked Run Fermentation","No","Support","Apr 28, 2026, 3:17:49 PM"],
+  ["@Miriam Galindo","Thario's Kitchen","Yes","Support","Apr 28, 2026, 3:27:24 PM"],
+  ["@Miriam Galindo","Athenian Cafe","No","Support","Apr 28, 2026, 3:42:12 PM"],
+  ["@Miriam Galindo","Oaxaca Margarita Bar & Grill","No","Support","Apr 28, 2026, 4:43:45 PM"],
+  ["@Miriam Galindo","Blue Crab Grill","No","Support","Apr 28, 2026, 5:34:38 PM"],
+  ["@Miriam Galindo","Malones Tavern","No","Support","Apr 28, 2026, 6:30:21 PM"],
+  ["@Miriam Galindo","Fear and Cloathing","No","Implementation","Apr 28, 2026, 7:43:41 PM"],
+  ["@Miriam Galindo","The Whiskey River Pub","No","Support","Apr 28, 2026, 8:10:52 PM"],
+  ["@Miriam Galindo","Trattoria Marcella","Yes","Support","Apr 28, 2026, 8:43:32 PM"],
+  ["@Miriam Galindo","LK's Bar and Grill","No","Implementation","Apr 28, 2026, 9:27:11 PM"],
+  ["@Miriam Galindo","Take Thai","No","Support","Apr 28, 2026, 9:36:41 PM"],
+  ["@Miriam Galindo","The Stadium Bar & Grill","No","Support","Apr 28, 2026, 9:41:51 PM"],
+  ["@Miriam Galindo","Zio Joes Pizza","No","Support","Apr 28, 2026, 10:59:29 PM"],
+  ["@Plinio Ramirez","The Porch on Main","Yes","Support","Apr 29, 2026, 12:48:11 PM"],
+  ["@Plinio Ramirez","Shawarma Inc","No","Implementation","Apr 29, 2026, 3:17:08 PM"],
+  ["@Plinio Ramirez","The Hearth","No","Implementation","Apr 29, 2026, 4:50:16 PM"],
+  ["@Plinio Ramirez","Vino Del Mar","No","Support","Apr 29, 2026, 6:27:49 PM"],
+  ["@Plinio Ramirez","Lydia's Supper Club","No","Support","Apr 29, 2026, 6:45:46 PM"],
+  ["@Plinio Ramirez","Donoli's","No","Support","Apr 29, 2026, 7:08:09 PM"],
+  ["@Eder Moreno","Coastal Chop House","No","Support","Apr 30, 2026, 2:01:13 PM"],
+  ["@Eder Moreno","Vino Del Mar","No","Support","Apr 30, 2026, 2:13:25 PM"],
+  ["@Eder Moreno","Chagrin River Diner","No","Implementation","Apr 30, 2026, 2:44:24 PM"],
+  ["@Eder Moreno","New Orleans Seafood Mobile","Yes","Support","Apr 30, 2026, 3:08:40 PM"],
+  ["@Eder Moreno","The Red Jug Pub","No","Support","Apr 30, 2026, 4:07:40 PM"],
+  ["@Eder Moreno","Honey & Challah Cafe","No","Implementation","Apr 30, 2026, 4:16:53 PM"],
+  ["@Eder Moreno","LM Cafe","No","Support","Apr 30, 2026, 4:47:24 PM"],
+  ["@Eder Moreno","Pueblo Solis","Yes","Implementation","Apr 30, 2026, 5:46:16 PM"],
+  ["@Eder Moreno","Santorino Greek Frozen Yogurt","No","Implementation","Apr 30, 2026, 6:49:02 PM"],
+  ["@Eder Moreno","McKendrick's Steak House","No","Implementation","Apr 30, 2026, 7:38:19 PM"]
+];
+
+const AVATAR_CLASSES = {
+  'Eder Moreno': 'av-eder',
+  'Marco Garcia': 'av-marco',
+  'Miriam Galindo': 'av-miriam',
+  'Diego Diaz': 'av-diego',
+  'Javier Perez': 'av-javier',
+  'Plinio Ramirez': 'av-plinio'
+};
+
+const data = RAW.map(r => ({ designer: r[0], business: r[1], menu: r[2], type: r[3], date: new Date(r[4]) }));
+const designers = [...new Set(data.map(d => d.designer))].sort();
+
+// Populate designer filter
+const sel = document.getElementById('filterDesigner');
+designers.forEach(d => { const o = document.createElement('option'); o.value = d; o.textContent = d.replace('@',''); sel.appendChild(o); });
+
+// Date range label
+const dates = data.map(r => r.date);
+const minDate = new Date(Math.min(...dates));
+const maxDate = new Date(Math.max(...dates));
+document.getElementById('dateRange').textContent =
+  minDate.toLocaleDateString('en-US', {month:'long', day:'numeric'}) + ' – ' +
+  maxDate.toLocaleDateString('en-US', {month:'long', day:'numeric', year:'numeric'});
+
+let volChart = null;
+
+function getInitials(name) {
+  return name.split(' ').map(n => n[0]).join('').substring(0,2).toUpperCase();
+}
+
+function getAvatarClass(designer) {
+  const name = designer.replace('@','').trim();
+  return AVATAR_CLASSES[name] || 'av-plinio';
+}
+
+function getFiltered() {
+  const des = document.getElementById('filterDesigner').value;
+  const typ = document.getElementById('filterType').value;
+  const dat = document.getElementById('filterDate').value;
+  const menu = document.getElementById('filterMenu').value;
+  const search = document.getElementById('searchInput').value.toLowerCase();
+  const now = new Date('2026-04-30T23:59:59');
+  return data.filter(r => {
+    if (des !== 'all' && r.designer !== des) return false;
+    if (typ !== 'all' && r.type !== typ) return false;
+    if (menu !== 'all' && r.menu !== menu) return false;
+    if (search && !r.business.toLowerCase().includes(search)) return false;
+    if (dat === 'week') { const c = new Date(now); c.setDate(c.getDate()-7); if (r.date < c) return false; }
+    if (dat === 'month') { if (r.date.getMonth() !== now.getMonth()) return false; }
+    return true;
+  });
+}
+
+function render() {
+  const f = getFiltered();
+  document.getElementById('mTotal').textContent = f.length;
+  document.getElementById('mImp').textContent = f.filter(r => r.type === 'Implementation').length;
+  document.getElementById('mSup').textContent = f.filter(r => r.type === 'Support').length;
+  document.getElementById('mMenu').textContent = f.filter(r => r.menu === 'Yes').length;
+  document.getElementById('mDes').textContent = new Set(f.map(r => r.designer)).size;
+
+  // Designer bars
+  const dCounts = {};
+  designers.forEach(d => dCounts[d] = {imp:0, sup:0});
+  f.forEach(r => { if (dCounts[r.designer]) { r.type==='Implementation' ? dCounts[r.designer].imp++ : dCounts[r.designer].sup++; } });
+  const maxD = Math.max(...Object.values(dCounts).map(v => v.imp+v.sup), 1);
+  document.getElementById('designerBars').innerHTML = designers.map(d => {
+    const total = dCounts[d].imp + dCounts[d].sup;
+    const pct = Math.round((total/maxD)*100);
+    const impPct = total ? Math.round((dCounts[d].imp/total)*100) : 0;
+    const name = d.replace('@','');
+    const av = getAvatarClass(d);
+    const initials = getInitials(name);
+    return `<div class="designer-row">
+      <div class="designer-meta">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div class="avatar ${av}">${initials}</div>
+          <span class="designer-name">${name}</span>
+        </div>
+        <div class="designer-counts">
+          <span class="count-imp">${dCounts[d].imp} impl</span>
+          <span class="count-sup">${dCounts[d].sup} supp</span>
+          <span style="color:#0a091b;font-weight:600;">${total}</span>
+        </div>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:${pct}%;background:linear-gradient(to right,#2d71e8 ${impPct}%,#12b76a ${impPct}%)"></div>
+      </div>
+    </div>`;
+  }).join('');
+
+  // Volume chart
+  const dayMap = {};
+  f.forEach(r => {
+    const key = r.date.toLocaleDateString('en-US', {month:'short', day:'numeric'});
+    dayMap[key] = (dayMap[key]||0)+1;
+  });
+  const allDays = [...new Set(data.map(r => r.date.toLocaleDateString('en-US', {month:'short', day:'numeric'})))]
+    .sort((a,b) => new Date(a+', 2026') - new Date(b+', 2026'));
+  const chartVals = allDays.map(d => dayMap[d]||0);
+
+  if (volChart) volChart.destroy();
+  volChart = new Chart(document.getElementById('volumeChart'), {
+    type: 'bar',
+    data: { labels: allDays, datasets: [{ data: chartVals, backgroundColor: '#2d71e8', borderRadius: 4, borderSkipped: false }] },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { ticks: { font: { family: 'Poppins', size: 10 }, color: '#637ca8', autoSkip: true, maxRotation: 45 }, grid: { display: false }, border: { display: false } },
+        y: { ticks: { font: { family: 'Poppins', size: 10 }, color: '#637ca8' }, grid: { color: '#e2e9f3' }, border: { display: false } }
+      }
+    }
+  });
+
+  // Table
+  const sorted = [...f].sort((a,b) => b.date - a.date);
+  document.getElementById('rowCount').textContent = sorted.length + ' entries';
+  document.getElementById('tableBody').innerHTML = sorted.map(r => {
+    const name = r.designer.replace('@','');
+    const av = getAvatarClass(r.designer);
+    const initials = getInitials(name);
+    return `<tr>
+      <td><div class="designer-cell"><div class="avatar ${av}">${initials}</div>${name}</div></td>
+      <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${r.business}</td>
+      <td><span class="pill ${r.type==='Implementation'?'pill-imp':'pill-sup'}">${r.type}</span></td>
+      <td><span class="pill ${r.menu==='Yes'?'pill-menu-yes':'pill-menu-no'}">${r.menu==='Yes' ? 'Yes' : 'No'}</span></td>
+      <td style="color:#637ca8;white-space:nowrap;">${r.date.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}</td>
+    </tr>`;
+  }).join('');
+}
+
+function resetFilters() {
+  document.getElementById('filterDesigner').value = 'all';
+  document.getElementById('filterType').value = 'all';
+  document.getElementById('filterDate').value = 'all';
+  document.getElementById('filterMenu').value = 'all';
+  document.getElementById('searchInput').value = '';
+  render();
+}
+
+['filterDesigner','filterType','filterDate','filterMenu'].forEach(id =>
+  document.getElementById(id).addEventListener('change', render)
+);
+document.getElementById('searchInput').addEventListener('input', render);
+render();
+</script>
+</body>
+</html>

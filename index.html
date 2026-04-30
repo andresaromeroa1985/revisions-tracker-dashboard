@@ -297,27 +297,49 @@ async function fetchData() {
   btn.disabled = true;
   errorBanner.style.display = 'none';
 
-  try {
-    const res = await fetch(APPS_SCRIPT_URL, { redirect: 'follow' });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const json = await res.json();
-    data = json.map(parseSheetRow).filter(r => r.designer && !isNaN(r.date));
-    designers = [...new Set(data.map(d => d.designer))].sort();
-    updateDesignerFilter();
-    updateDateRange();
-    render();
-  } catch (e) {
-    console.error('Fetch failed:', e);
-    errorBanner.textContent = `Could not load data: ${e.message}. Check your Apps Script is deployed with "Anyone" access and try refreshing.`;
-    errorBanner.style.display = 'block';
-    document.getElementById('dateRange').textContent = 'Unable to load data';
-  } finally {
+  const callbackName = 'wddCallback_' + Date.now();
+  const timeout = setTimeout(() => {
+    cleanup();
+    showError('Request timed out. Check your Apps Script deployment.');
+  }, 10000);
+
+  function cleanup() {
+    delete window[callbackName];
+    const s = document.getElementById('jsonp-script');
+    if (s) s.remove();
+    clearTimeout(timeout);
     btn.classList.remove('spinning');
     btn.disabled = false;
   }
+
+  function showError(msg) {
+    errorBanner.textContent = msg;
+    errorBanner.style.display = 'block';
+    document.getElementById('dateRange').textContent = 'Unable to load data';
+  }
+
+  window[callbackName] = function(json) {
+    cleanup();
+    try {
+      data = json.map(parseSheetRow).filter(r => r.designer && !isNaN(r.date));
+      designers = [...new Set(data.map(d => d.designer))].sort();
+      updateDesignerFilter();
+      updateDateRange();
+      render();
+      errorBanner.style.display = 'none';
+    } catch(e) {
+      showError('Data loaded but could not be parsed: ' + e.message);
+    }
+  };
+
+  const script = document.createElement('script');
+  script.id = 'jsonp-script';
+  script.src = APPS_SCRIPT_URL + '?callback=' + callbackName;
+  script.onerror = () => { cleanup(); showError('Could not reach Apps Script. Make sure it is deployed with "Anyone" access.'); };
+  document.body.appendChild(script);
 }
 
-// Init
+// Init — JSONP bypasses CORS limitations of Apps Script
 fetchData();
 
 let volChart = null;

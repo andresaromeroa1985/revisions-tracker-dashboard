@@ -302,6 +302,7 @@ function getFiltered() {
       if (from) { const f = new Date(from); f.setHours(0,0,0,0); if (r.date < f) return false; }
       if (to)   { const t = new Date(to);   t.setHours(23,59,59,999); if (r.date > t) return false; }
     }
+    return true;
   });
 }
 

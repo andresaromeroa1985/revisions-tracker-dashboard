@@ -117,7 +117,15 @@
     <div class="filter-bar">
       <div class="filter-group"><label>Designer</label><select id="filterDesigner"><option value="all">All designers</option></select></div>
       <div class="filter-group"><label>Type</label><select id="filterType"><option value="all">All types</option><option value="Implementation">Implementation</option><option value="Support">Support</option></select></div>
-      <div class="filter-group"><label>Date range</label><select id="filterDate"><option value="all">All time</option><option value="week">Last week</option><option value="month">This month</option><option value="lastmonth">Last month</option><option value="lastquarter">Last quarter</option></select></div>
+      <div class="filter-group"><label>Date range</label><select id="filterDate"><option value="all">All time</option><option value="week">Last week</option><option value="month">This month</option><option value="lastmonth">Last month</option><option value="lastquarter">Last quarter</option><option value="custom">Custom range</option></select></div>
+      <div class="filter-group" id="customRangeGroup" style="display:none;">
+        <label>From</label>
+        <input type="date" id="customFrom" style="min-width:140px;border-radius:8px;background-image:none;padding:0 10px;">
+      </div>
+      <div class="filter-group" id="customRangeGroupTo" style="display:none;">
+        <label>To</label>
+        <input type="date" id="customTo" style="min-width:140px;border-radius:8px;background-image:none;padding:0 10px;">
+      </div>
       <div class="filter-group"><label>Menu update</label><select id="filterMenu"><option value="all">Any</option><option value="Yes">Yes</option><option value="No">No</option></select></div>
       <div class="filter-group"><label>Search business</label><input type="text" id="searchInput" placeholder="Type to search..."></div>
       <div class="filter-group" style="justify-content:flex-end;margin-top:auto;"><button class="filter-reset" onclick="resetFilters()">Reset filters</button></div>
@@ -288,7 +296,12 @@ function getFiltered() {
       const lqEnd = new Date(now.getFullYear(), q*3, 0, 23,59,59,999);
       if (r.date < lqStart || r.date > lqEnd) return false;
     }
-    return true;
+    if (dat === 'custom') {
+      const from = document.getElementById('customFrom').value;
+      const to = document.getElementById('customTo').value;
+      if (from) { const f = new Date(from); f.setHours(0,0,0,0); if (r.date < f) return false; }
+      if (to)   { const t = new Date(to);   t.setHours(23,59,59,999); if (r.date > t) return false; }
+    }
   });
 }
 
@@ -349,8 +362,15 @@ function resetFilters() {
 }
 
 ['filterDesigner','filterType','filterDate','filterMenu'].forEach(id =>
-  document.getElementById(id).addEventListener('change', render)
+  document.getElementById(id).addEventListener('change', e => {
+    const isCustom = document.getElementById('filterDate').value === 'custom';
+    document.getElementById('customRangeGroup').style.display = isCustom ? 'flex' : 'none';
+    document.getElementById('customRangeGroupTo').style.display = isCustom ? 'flex' : 'none';
+    render();
+  })
 );
+document.getElementById('customFrom').addEventListener('change', render);
+document.getElementById('customTo').addEventListener('change', render);
 document.getElementById('searchInput').addEventListener('input', render);
 fetchData();
 </script>

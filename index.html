@@ -20,25 +20,24 @@
   .breadcrumb { font-size: 14px; font-weight: 500; color: #2d71e8; margin-bottom: 8px; }
   .page-title { font-size: 24px; font-weight: 600; color: #0a091b; margin-bottom: 4px; }
   .page-sub { font-size: 14px; color: #637ca8; margin-bottom: 24px; }
-  .filter-bar { background: #fff; border: 1px solid #e2e9f3; border-radius: 12px; padding: 16px 20px; margin-bottom: 24px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .filter-bar { background: #fff; border: 1px solid #e2e9f3; border-radius: 12px; padding: 16px 20px; margin-bottom: 24px; display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
   .filter-bar label { font-size: 12px; font-weight: 500; color: #637ca8; display: block; margin-bottom: 4px; }
   .filter-group { display: flex; flex-direction: column; }
-  select, input[type="text"] {
+  select, input[type="text"], input[type="date"] {
     height: 40px; border: 1px solid #d0d9e8; border-radius: 96px; padding: 0 16px;
     font-family: 'Poppins', sans-serif; font-size: 14px; color: #0a091b;
-    background: #fff; appearance: none; cursor: pointer; outline: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23637ca8' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-    background-repeat: no-repeat; background-position: right 12px center; padding-right: 36px; min-width: 160px;
+    background: #fff; appearance: none; cursor: pointer; outline: none; min-width: 140px;
   }
-  input[type="text"] { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23637ca8' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E"); padding-right: 16px; }
+  select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23637ca8' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 36px; }
+  input[type="text"] { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23637ca8' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; }
+  input[type="date"] { border-radius: 8px; cursor: text; }
   select:hover, input:hover { border-color: #637ca8; }
   select:focus, input:focus { border-color: #2d71e8; box-shadow: 0 0 0 3px rgba(45,113,232,0.12); }
   .filter-reset { height: 40px; border: 1px solid #d0d9e8; border-radius: 96px; padding: 0 20px; background: #fff; font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 500; color: #637ca8; cursor: pointer; transition: all 0.15s; white-space: nowrap; }
-  .filter-reset:hover { border-color: #637ca8; background: #f4f7fa; color: #3b4a68; }
-  .btn-refresh { height: 40px; border: none; border-radius: 96px; padding: 0 20px; background: #2d71e8; font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 500; color: #fff; cursor: pointer; transition: all 0.15s; white-space: nowrap; display: flex; align-items: center; gap: 6px; }
+  .filter-reset:hover { border-color: #637ca8; background: #f4f7fa; }
+  .btn-refresh { height: 40px; border: none; border-radius: 96px; padding: 0 20px; background: #2d71e8; font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 500; color: #fff; cursor: pointer; white-space: nowrap; display: flex; align-items: center; gap: 6px; }
   .btn-refresh:hover { background: #1c5dcd; }
   .btn-refresh:disabled { opacity: 0.6; cursor: not-allowed; }
-  .btn-refresh svg { transition: transform 0.6s ease; }
   .btn-refresh.spinning svg { animation: spin 0.8s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
   .error-banner { background: #fef3f2; border: 1px solid #fda29b; border-radius: 8px; padding: 10px 16px; font-size: 13px; color: #d92d20; margin-bottom: 16px; display: none; }
@@ -82,11 +81,9 @@
   .av-diego { background: #fef3f2; color: #d92d20; }
   .av-javier { background: #e8dff5; color: #6941c6; }
   .av-plinio { background: #f4f7fa; color: #3b4a68; }
-  @media (max-width: 720px) {
-    .charts-row { grid-template-columns: 1fr; }
-    .main { padding: 16px; }
-    .metrics-grid { grid-template-columns: repeat(2, 1fr); }
-  }
+  .vol-avg { margin-top: 10px; font-size: 13px; color: #637ca8; }
+  .vol-avg span { font-weight: 600; color: #0a091b; }
+  @media (max-width: 720px) { .charts-row { grid-template-columns: 1fr; } .main { padding: 16px; } .metrics-grid { grid-template-columns: repeat(2, 1fr); } }
 </style>
 </head>
 <body>
@@ -103,7 +100,7 @@
 <div class="layout">
   <nav class="sidebar"></nav>
   <main class="main">
-    <p class="breadcrumb">Website Design & Development</p>
+    <p class="breadcrumb">Website Design &amp; Development</p>
     <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:4px;">
       <h1 class="page-title" style="margin-bottom:0;">Revisions tracker</h1>
       <button class="btn-refresh" id="refreshBtn" onclick="fetchData()">
@@ -117,18 +114,22 @@
     <div class="filter-bar">
       <div class="filter-group"><label>Designer</label><select id="filterDesigner"><option value="all">All designers</option></select></div>
       <div class="filter-group"><label>Type</label><select id="filterType"><option value="all">All types</option><option value="Implementation">Implementation</option><option value="Support">Support</option></select></div>
-      <div class="filter-group"><label>Date range</label><select id="filterDate"><option value="all">All time</option><option value="week">Last week</option><option value="month">This month</option><option value="lastmonth">Last month</option><option value="lastquarter">Last quarter</option><option value="custom">Custom range</option></select></div>
-      <div class="filter-group" id="customRangeGroup" style="display:none;">
-        <label>From</label>
-        <input type="date" id="customFrom" style="min-width:140px;border-radius:8px;background-image:none;padding:0 10px;">
+      <div class="filter-group">
+        <label>Date range</label>
+        <select id="filterDate">
+          <option value="all">All time</option>
+          <option value="week">Last week</option>
+          <option value="month">This month</option>
+          <option value="lastmonth">Last month</option>
+          <option value="lastquarter">Last quarter</option>
+          <option value="custom">Custom range</option>
+        </select>
       </div>
-      <div class="filter-group" id="customRangeGroupTo" style="display:none;">
-        <label>To</label>
-        <input type="date" id="customTo" style="min-width:140px;border-radius:8px;background-image:none;padding:0 10px;">
-      </div>
+      <div class="filter-group" id="customFromGroup" style="display:none;"><label>From</label><input type="date" id="customFrom"></div>
+      <div class="filter-group" id="customToGroup" style="display:none;"><label>To</label><input type="date" id="customTo"></div>
       <div class="filter-group"><label>Menu update</label><select id="filterMenu"><option value="all">Any</option><option value="Yes">Yes</option><option value="No">No</option></select></div>
       <div class="filter-group"><label>Search business</label><input type="text" id="searchInput" placeholder="Type to search..."></div>
-      <div class="filter-group" style="justify-content:flex-end;margin-top:auto;"><button class="filter-reset" onclick="resetFilters()">Reset filters</button></div>
+      <div class="filter-group" style="justify-content:flex-end;"><button class="filter-reset" onclick="resetFilters()">Reset filters</button></div>
     </div>
 
     <div class="metrics-grid">
@@ -137,21 +138,22 @@
       <div class="metric-card"><p class="metric-label">Support</p><p class="metric-value" id="mSup" style="color:#12b76a;">—</p></div>
       <div class="metric-card"><p class="metric-label">Menu updates</p><p class="metric-value" id="mMenu" style="color:#f79009;">—</p></div>
       <div class="metric-card"><p class="metric-label">Designers active</p><p class="metric-value" id="mDes">—</p></div>
-      <div class="metric-card">
-        <p class="metric-label">Avg time · no menu</p>
-        <p class="metric-value" id="mAvgNoMenu" style="color:#6941c6;">—</p>
-        <p class="metric-sub" id="mAvgNoMenuSub"></p>
-      </div>
-      <div class="metric-card">
-        <p class="metric-label">Avg time · menu update</p>
-        <p class="metric-value" id="mAvgMenu" style="color:#f79009;">—</p>
-        <p class="metric-sub" id="mAvgMenuSub"></p>
-      </div>
+      <div class="metric-card"><p class="metric-label">Avg time · no menu</p><p class="metric-value" id="mAvgNoMenu" style="color:#6941c6;">—</p><p class="metric-sub" id="mAvgNoMenuSub"></p></div>
+      <div class="metric-card"><p class="metric-label">Avg time · menu update</p><p class="metric-value" id="mAvgMenu" style="color:#f79009;">—</p><p class="metric-sub" id="mAvgMenuSub"></p></div>
     </div>
 
     <div class="charts-row">
-      <div class="card"><p class="card-title">By designer</p><div id="designerBars"></div></div>
-      <div class="card"><p class="card-title">Daily volume</p><div style="position:relative;height:220px;"><canvas id="volumeChart" role="img" aria-label="Daily revision volume">Daily revisions by date.</canvas></div><p id="volumeAvg" style="margin-top:12px;font-size:13px;color:#637ca8;"></p></div>
+      <div class="card">
+        <p class="card-title">By designer</p>
+        <div id="designerBars"></div>
+      </div>
+      <div class="card">
+        <p class="card-title">Daily volume</p>
+        <div style="position:relative;height:220px;">
+          <canvas id="volumeChart"></canvas>
+        </div>
+        <p class="vol-avg" id="volAvg"></p>
+      </div>
     </div>
 
     <div class="table-card">
@@ -165,214 +167,187 @@
 
 <script>
 const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyceJ9LXnaFbUV9kJ-azR86TesCrV9ZcA2WtfkLLDUW5PSj94Oe9Ot4sUBbmxnQxHiv/exec';
+const AV = {'Eder Moreno':'av-eder','Marco Garcia':'av-marco','Miriam Galindo':'av-miriam','Diego Diaz':'av-diego','Javier Perez':'av-javier','Plinio Ramirez':'av-plinio'};
+let data = [], designers = [], volChart = null;
 
-const AVATAR_CLASSES = {
-  'Eder Moreno':'av-eder','Marco Garcia':'av-marco','Miriam Galindo':'av-miriam',
-  'Diego Diaz':'av-diego','Javier Perez':'av-javier','Plinio Ramirez':'av-plinio'
-};
-
-let data = [], designers = [];
-
-function parseSheetRow(row) {
-  return {
-    designer: row['Designer'] || '',
-    business: row['Business Name'] || '',
-    menu: row['Menu Update?'] || 'No',
-    type: row['Imp/Support'] || '',
-    date: new Date(row['Time/Date'])
-  };
+function parseRow(r) {
+  return { designer: r['Designer']||'', business: r['Business Name']||'', menu: r['Menu Update?']||'No', type: r['Imp/Support']||'', date: new Date(r['Time/Date']) };
 }
 
+function getAv(d) { return AV[d.replace('@','').trim()] || 'av-plinio'; }
+function initials(n) { return n.split(' ').map(x=>x[0]).join('').substring(0,2).toUpperCase(); }
+
 function updateDesignerFilter() {
-  const sel = document.getElementById('filterDesigner');
-  const cur = sel.value;
+  const sel = document.getElementById('filterDesigner'), cur = sel.value;
   sel.innerHTML = '<option value="all">All designers</option>';
-  designers.forEach(d => { const o = document.createElement('option'); o.value = d; o.textContent = d.replace('@',''); sel.appendChild(o); });
+  designers.forEach(d => { const o = document.createElement('option'); o.value=d; o.textContent=d.replace('@',''); sel.appendChild(o); });
   sel.value = designers.includes(cur) ? cur : 'all';
 }
 
 function updateDateRange() {
-  const dates = data.map(r => r.date).filter(d => !isNaN(d));
+  const dates = data.map(r=>r.date).filter(d=>!isNaN(d));
   if (!dates.length) return;
-  const min = new Date(Math.min(...dates)), max = new Date(Math.max(...dates));
+  const mn = new Date(Math.min(...dates)), mx = new Date(Math.max(...dates));
   document.getElementById('dateRange').textContent =
-    min.toLocaleDateString('en-US',{month:'long',day:'numeric'}) + ' – ' +
-    max.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}) +
+    mn.toLocaleDateString('en-US',{month:'long',day:'numeric'}) + ' – ' +
+    mx.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}) +
     '  ·  Last updated ' + new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
 }
 
 function fetchData() {
-  const btn = document.getElementById('refreshBtn');
-  const banner = document.getElementById('errorBanner');
+  const btn = document.getElementById('refreshBtn'), banner = document.getElementById('errorBanner');
   btn.classList.add('spinning'); btn.disabled = true; banner.style.display = 'none';
   const cb = 'wdd_' + Date.now();
-  const timerId = setTimeout(() => { cleanup(); showError('Request timed out.'); }, 10000);
-  function cleanup() { delete window[cb]; const s = document.getElementById('_jsnp'); if (s) s.remove(); clearTimeout(timerId); btn.classList.remove('spinning'); btn.disabled = false; }
-  function showError(msg) { banner.textContent = msg; banner.style.display = 'block'; document.getElementById('dateRange').textContent = 'Unable to load data'; }
+  const tid = setTimeout(() => { cleanup(); showErr('Request timed out.'); }, 10000);
+  function cleanup() { delete window[cb]; const s=document.getElementById('_jsnp'); if(s)s.remove(); clearTimeout(tid); btn.classList.remove('spinning'); btn.disabled=false; }
+  function showErr(m) { banner.textContent=m; banner.style.display='block'; document.getElementById('dateRange').textContent='Unable to load data'; }
   window[cb] = function(json) {
     cleanup();
     try {
-      data = json.map(parseSheetRow).filter(r => r.designer && !isNaN(r.date));
-      designers = [...new Set(data.map(d => d.designer))].sort();
+      data = json.map(parseRow).filter(r=>r.designer&&!isNaN(r.date));
+      designers = [...new Set(data.map(d=>d.designer))].sort();
       updateDesignerFilter(); updateDateRange(); render();
-    } catch(e) { showError('Parse error: ' + e.message); }
+    } catch(e) { showErr('Parse error: '+e.message); }
   };
-  const s = document.createElement('script');
-  s.id = '_jsnp';
-  s.src = APPS_SCRIPT_URL + '?callback=' + cb;
-  s.onerror = () => { cleanup(); showError('Could not reach Apps Script. Make sure you are signed into your SpotOn Google account.'); };
+  const s = document.createElement('script'); s.id='_jsnp';
+  s.src = APPS_SCRIPT_URL+'?callback='+cb;
+  s.onerror = ()=>{ cleanup(); showErr('Could not reach Apps Script. Make sure you are signed into your SpotOn Google account.'); };
   document.body.appendChild(s);
 }
 
-// --- Avg time calculation ---
-function fmtMins(mins) {
-  if (mins === null || isNaN(mins)) return '—';
-  if (mins < 60) return Math.round(mins) + ' min';
-  const h = Math.floor(mins / 60), m = Math.round(mins % 60);
-  return h + 'h' + (m > 0 ? ' ' + m + 'm' : '');
-}
-
-function calcAvgTimes(filtered) {
-  // Group entries by designer + calendar day, then measure gaps between consecutive entries
-  // Only gaps under 3 hours are counted (excludes overnight/long breaks between sessions)
-  const sessions = {};
-  filtered.forEach(r => {
-    const key = r.designer + '|' + r.date.toDateString();
-    if (!sessions[key]) sessions[key] = [];
-    sessions[key].push(r);
-  });
-
-  const gapsMenu = [], gapsNoMenu = [];
-  Object.values(sessions).forEach(entries => {
-    const sorted = entries.slice().sort((a, b) => a.date - b.date);
-    for (let i = 1; i < sorted.length; i++) {
-      const gapMins = (sorted[i].date - sorted[i-1].date) / 60000;
-      if (gapMins > 0 && gapMins < 180) {
-        // Attribute gap to the current entry's menu type
-        if (sorted[i].menu === 'Yes') gapsMenu.push(gapMins);
-        else gapsNoMenu.push(gapMins);
-      }
-    }
-  });
-
-  const avg = arr => arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : null;
-  return {
-    menu:   { avg: avg(gapsMenu),   n: gapsMenu.length },
-    noMenu: { avg: avg(gapsNoMenu), n: gapsNoMenu.length }
-  };
-}
-
-let volChart = null;
-function getInitials(n) { return n.split(' ').map(x => x[0]).join('').substring(0,2).toUpperCase(); }
-function getAv(d) { return AVATAR_CLASSES[d.replace('@','').trim()] || 'av-plinio'; }
-
 function getFiltered() {
-  const des = document.getElementById('filterDesigner').value;
-  const typ = document.getElementById('filterType').value;
-  const dat = document.getElementById('filterDate').value;
-  const menu = document.getElementById('filterMenu').value;
-  const sr = document.getElementById('searchInput').value.toLowerCase();
-  const now = new Date();
+  const des=document.getElementById('filterDesigner').value;
+  const typ=document.getElementById('filterType').value;
+  const dat=document.getElementById('filterDate').value;
+  const menu=document.getElementById('filterMenu').value;
+  const sr=document.getElementById('searchInput').value.toLowerCase();
+  const now=new Date();
   return data.filter(r => {
-    if (des !== 'all' && r.designer !== des) return false;
-    if (typ !== 'all' && r.type !== typ) return false;
-    if (menu !== 'all' && r.menu !== menu) return false;
+    if (des!=='all' && r.designer!==des) return false;
+    if (typ!=='all' && r.type!==typ) return false;
+    if (menu!=='all' && r.menu!==menu) return false;
     if (sr && !r.business.toLowerCase().includes(sr)) return false;
-    if (dat === 'week') {
-      const dow = now.getDay();
-      const lastMon = new Date(now); lastMon.setDate(now.getDate() - (dow === 0 ? 7 : dow) - 6); lastMon.setHours(0,0,0,0);
-      const lastSun = new Date(lastMon); lastSun.setDate(lastMon.getDate() + 6); lastSun.setHours(23,59,59,999);
-      if (r.date < lastMon || r.date > lastSun) return false;
+    if (dat==='week') {
+      const dow=now.getDay(), lm=new Date(now);
+      lm.setDate(now.getDate()-(dow===0?7:dow)-6); lm.setHours(0,0,0,0);
+      const ls=new Date(lm); ls.setDate(lm.getDate()+6); ls.setHours(23,59,59,999);
+      if (r.date<lm||r.date>ls) return false;
     }
-    if (dat === 'month' && (r.date.getMonth() !== now.getMonth() || r.date.getFullYear() !== now.getFullYear())) return false;
-    if (dat === 'lastmonth') {
-      const lm = new Date(now.getFullYear(), now.getMonth()-1, 1);
-      const lmEnd = new Date(now.getFullYear(), now.getMonth(), 0, 23,59,59,999);
-      if (r.date < lm || r.date > lmEnd) return false;
+    if (dat==='month' && (r.date.getMonth()!==now.getMonth()||r.date.getFullYear()!==now.getFullYear())) return false;
+    if (dat==='lastmonth') {
+      const lm=new Date(now.getFullYear(),now.getMonth()-1,1);
+      const le=new Date(now.getFullYear(),now.getMonth(),0,23,59,59,999);
+      if (r.date<lm||r.date>le) return false;
     }
-    if (dat === 'lastquarter') {
-      const q = Math.floor(now.getMonth()/3);
-      const lqStart = new Date(now.getFullYear(), (q-1)*3, 1);
-      const lqEnd = new Date(now.getFullYear(), q*3, 0, 23,59,59,999);
-      if (r.date < lqStart || r.date > lqEnd) return false;
+    if (dat==='lastquarter') {
+      const q=Math.floor(now.getMonth()/3);
+      const qs=new Date(now.getFullYear(),(q-1)*3,1), qe=new Date(now.getFullYear(),q*3,0,23,59,59,999);
+      if (r.date<qs||r.date>qe) return false;
     }
-    if (dat === 'custom') {
-      const from = document.getElementById('customFrom').value;
-      const to = document.getElementById('customTo').value;
-      if (from) { const f = new Date(from); f.setHours(0,0,0,0); if (r.date < f) return false; }
-      if (to)   { const t = new Date(to);   t.setHours(23,59,59,999); if (r.date > t) return false; }
+    if (dat==='custom') {
+      const fv=document.getElementById('customFrom').value, tv=document.getElementById('customTo').value;
+      if (fv) { const fd=new Date(fv); fd.setHours(0,0,0,0); if(r.date<fd) return false; }
+      if (tv) { const td=new Date(tv); td.setHours(23,59,59,999); if(r.date>td) return false; }
     }
     return true;
   });
 }
 
+function fmtMins(m) { if(m===null||isNaN(m)) return '—'; if(m<60) return Math.round(m)+' min'; const h=Math.floor(m/60),mm=Math.round(m%60); return h+'h'+(mm>0?' '+mm+'m':''); }
+
+function calcAvgTimes(f) {
+  const sessions={};
+  f.forEach(r=>{ const k=r.designer+'|'+r.date.toDateString(); if(!sessions[k])sessions[k]=[]; sessions[k].push(r); });
+  const gm=[], gn=[];
+  Object.values(sessions).forEach(entries=>{
+    const s=entries.slice().sort((a,b)=>a.date-b.date);
+    for(let i=1;i<s.length;i++){
+      const g=(s[i].date-s[i-1].date)/60000;
+      if(g>0&&g<180){ if(s[i].menu==='Yes') gm.push(g); else gn.push(g); }
+    }
+  });
+  const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+  return { menu:{avg:avg(gm),n:gm.length}, noMenu:{avg:avg(gn),n:gn.length} };
+}
+
 function render() {
   const f = getFiltered();
-  document.getElementById('mTotal').textContent = f.length;
-  document.getElementById('mImp').textContent = f.filter(r => r.type === 'Implementation').length;
-  document.getElementById('mSup').textContent = f.filter(r => r.type === 'Support').length;
-  document.getElementById('mMenu').textContent = f.filter(r => r.menu === 'Yes').length;
-  document.getElementById('mDes').textContent = new Set(f.map(r => r.designer)).size;
 
-  // Avg time metrics
-  const times = calcAvgTimes(f);
-  document.getElementById('mAvgNoMenu').textContent = fmtMins(times.noMenu.avg);
-  document.getElementById('mAvgNoMenuSub').textContent = times.noMenu.n > 0 ? 'from ' + times.noMenu.n + ' intervals' : 'not enough data';
-  document.getElementById('mAvgMenu').textContent = fmtMins(times.menu.avg);
-  document.getElementById('mAvgMenuSub').textContent = times.menu.n > 0 ? 'from ' + times.menu.n + ' intervals' : 'not enough data';
+  // Metric cards
+  document.getElementById('mTotal').textContent = f.length;
+  document.getElementById('mImp').textContent = f.filter(r=>r.type==='Implementation').length;
+  document.getElementById('mSup').textContent = f.filter(r=>r.type==='Support').length;
+  document.getElementById('mMenu').textContent = f.filter(r=>r.menu==='Yes').length;
+  document.getElementById('mDes').textContent = new Set(f.map(r=>r.designer)).size;
+
+  const t = calcAvgTimes(f);
+  document.getElementById('mAvgNoMenu').textContent = fmtMins(t.noMenu.avg);
+  document.getElementById('mAvgNoMenuSub').textContent = t.noMenu.n>0?'from '+t.noMenu.n+' intervals':'not enough data';
+  document.getElementById('mAvgMenu').textContent = fmtMins(t.menu.avg);
+  document.getElementById('mAvgMenuSub').textContent = t.menu.n>0?'from '+t.menu.n+' intervals':'not enough data';
 
   // Designer bars
-  const dC = {};
-  designers.forEach(d => dC[d] = {imp:0,sup:0});
-  f.forEach(r => { if (dC[r.designer]) { r.type==='Implementation' ? dC[r.designer].imp++ : dC[r.designer].sup++; } });
-  const maxD = Math.max(...Object.values(dC).map(v => v.imp+v.sup), 1);
-  document.getElementById('designerBars').innerHTML = designers.map(d => {
-    const t = dC[d].imp + dC[d].sup;
-    const p = Math.round((t/maxD)*100);
-    const ip = t ? Math.round((dC[d].imp/t)*100) : 0;
-    const n = d.replace('@','');
-    return `<div class="designer-row"><div class="designer-meta"><div style="display:flex;align-items:center;gap:8px;"><div class="avatar ${getAv(d)}">${getInitials(n)}</div><span class="designer-name">${n}</span></div><div class="designer-counts"><span class="count-imp">${dC[d].imp} impl</span><span class="count-sup">${dC[d].sup} supp</span><span style="color:#0a091b;font-weight:600;">${t}</span></div></div><div class="bar-track"><div class="bar-fill" style="width:${p}%;background:linear-gradient(to right,#2d71e8 ${ip}%,#12b76a ${ip}%)"></div></div></div>`;
+  const dC={};
+  designers.forEach(d=>dC[d]={imp:0,sup:0});
+  f.forEach(r=>{ if(dC[r.designer]){ r.type==='Implementation'?dC[r.designer].imp++:dC[r.designer].sup++; } });
+  const maxD=Math.max(...Object.values(dC).map(v=>v.imp+v.sup),1);
+  document.getElementById('designerBars').innerHTML = designers.map(d=>{
+    const tot=dC[d].imp+dC[d].sup, p=Math.round((tot/maxD)*100), ip=tot?Math.round((dC[d].imp/tot)*100):0, n=d.replace('@','');
+    return `<div class="designer-row"><div class="designer-meta"><div style="display:flex;align-items:center;gap:8px;"><div class="avatar ${getAv(d)}">${initials(n)}</div><span class="designer-name">${n}</span></div><div class="designer-counts"><span class="count-imp">${dC[d].imp} impl</span><span class="count-sup">${dC[d].sup} supp</span><span style="color:#0a091b;font-weight:600;">${tot}</span></div></div><div class="bar-track"><div class="bar-fill" style="width:${p}%;background:linear-gradient(to right,#2d71e8 ${ip}%,#12b76a ${ip}%)"></div></div></div>`;
   }).join('');
 
   // Volume chart
-  const dm = {};
-  f.forEach(r => { const k = r.date.toLocaleDateString('en-US',{month:'short',day:'numeric'}); dm[k] = (dm[k]||0)+1; });
-  const allD = [...new Set(data.map(r => r.date.toLocaleDateString('en-US',{month:'short',day:'numeric'})))].sort((a,b) => new Date(a) - new Date(b));
-  if (volChart) volChart.destroy();
-  volChart = new Chart(document.getElementById('volumeChart'), {
-    type: 'bar',
-    data: {labels: allD, datasets: [{data: allD.map(d => dm[d]||0), backgroundColor: '#2d71e8', borderRadius: 4, borderSkipped: false}]},
-    options: {responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}},
+  const dm={};
+  f.forEach(r=>{ const k=r.date.toLocaleDateString('en-US',{month:'short',day:'numeric'}); dm[k]=(dm[k]||0)+1; });
+  const allD=[...new Set(f.map(r=>r.date.toLocaleDateString('en-US',{month:'short',day:'numeric'})))].sort((a,b)=>new Date(a+', 2026')-new Date(b+', 2026'));
+  const vals=allD.map(d=>dm[d]||0);
+
+  // Daily average
+  const activeDays=allD.filter(d=>dm[d]>0);
+  const dailyAvg=activeDays.length?activeDays.reduce((s,d)=>s+(dm[d]||0),0)/activeDays.length:0;
+  document.getElementById('volAvg').innerHTML = activeDays.length
+    ? 'Average daily revisions: <span>'+dailyAvg.toFixed(1)+'</span>'
+    : '';
+
+  if(volChart) volChart.destroy();
+  volChart = new Chart(document.getElementById('volumeChart'),{
+    type:'bar',
+    data:{labels:allD,datasets:[{data:vals,backgroundColor:'#2d71e8',borderRadius:4,borderSkipped:false}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
       scales:{x:{ticks:{font:{family:'Poppins',size:10},color:'#637ca8',autoSkip:true,maxRotation:45},grid:{display:false},border:{display:false}},
               y:{ticks:{font:{family:'Poppins',size:10},color:'#637ca8'},grid:{color:'#e2e9f3'},border:{display:false}}}}
   });
 
   // Table
-  const srt = [...f].sort((a,b) => b.date - a.date);
-  document.getElementById('rowCount').textContent = srt.length + ' entries';
-  document.getElementById('tableBody').innerHTML = srt.map(r => {
-    const n = r.designer.replace('@','');
-    return `<tr><td><div class="designer-cell"><div class="avatar ${getAv(r.designer)}">${getInitials(n)}</div>${n}</div></td><td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${r.business}</td><td><span class="pill ${r.type==='Implementation'?'pill-imp':'pill-sup'}">${r.type}</span></td><td><span class="pill ${r.menu==='Yes'?'pill-menu-yes':'pill-menu-no'}">${r.menu==='Yes'?'Yes':'No'}</span></td><td style="color:#637ca8;white-space:nowrap;">${r.date.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}</td></tr>`;
+  const srt=[...f].sort((a,b)=>b.date-a.date);
+  document.getElementById('rowCount').textContent=srt.length+' entries';
+  document.getElementById('tableBody').innerHTML=srt.map(r=>{
+    const n=r.designer.replace('@','');
+    return `<tr><td><div class="designer-cell"><div class="avatar ${getAv(r.designer)}">${initials(n)}</div>${n}</div></td><td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${r.business}</td><td><span class="pill ${r.type==='Implementation'?'pill-imp':'pill-sup'}">${r.type}</span></td><td><span class="pill ${r.menu==='Yes'?'pill-menu-yes':'pill-menu-no'}">${r.menu==='Yes'?'Yes':'No'}</span></td><td style="color:#637ca8;white-space:nowrap;">${r.date.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}</td></tr>`;
   }).join('');
 }
 
 function resetFilters() {
-  ['filterDesigner','filterType','filterDate','filterMenu'].forEach(id => document.getElementById(id).value = 'all');
-  document.getElementById('searchInput').value = '';
+  ['filterDesigner','filterType','filterDate','filterMenu'].forEach(id=>document.getElementById(id).value='all');
+  document.getElementById('searchInput').value='';
+  document.getElementById('customFrom').value='';
+  document.getElementById('customTo').value='';
+  document.getElementById('customFromGroup').style.display='none';
+  document.getElementById('customToGroup').style.display='none';
   render();
 }
 
-['filterDesigner','filterType','filterDate','filterMenu'].forEach(id =>
-  document.getElementById(id).addEventListener('change', e => {
-    const isCustom = document.getElementById('filterDate').value === 'custom';
-    document.getElementById('customRangeGroup').style.display = isCustom ? 'flex' : 'none';
-    document.getElementById('customRangeGroupTo').style.display = isCustom ? 'flex' : 'none';
-    render();
-  })
-);
-document.getElementById('customFrom').addEventListener('change', render);
-document.getElementById('customTo').addEventListener('change', render);
-document.getElementById('searchInput').addEventListener('input', render);
+document.getElementById('filterDate').addEventListener('change', () => {
+  const isCustom = document.getElementById('filterDate').value === 'custom';
+  document.getElementById('customFromGroup').style.display = isCustom ? 'flex' : 'none';
+  document.getElementById('customToGroup').style.display = isCustom ? 'flex' : 'none';
+  render();
+});
+['filterDesigner','filterType','filterMenu'].forEach(id=>document.getElementById(id).addEventListener('change',render));
+document.getElementById('searchInput').addEventListener('input',render);
+document.getElementById('customFrom').addEventListener('change',render);
+document.getElementById('customTo').addEventListener('change',render);
+
 fetchData();
 </script>
 </body>

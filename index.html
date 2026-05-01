@@ -9,63 +9,48 @@
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Poppins', sans-serif; background: #f4f7fa; color: #0a091b; min-height: 100vh; }
-
-  /* Topbar */
   .topbar { height: 56px; background: #0d0a2e; display: flex; align-items: center; padding: 0 24px; gap: 12px; position: sticky; top: 0; z-index: 100; }
   .topbar-logo { display: flex; align-items: center; gap: 10px; }
-  .topbar-title { color: #ffffff; font-size: 16px; font-weight: 600; }
+  .topbar-title { color: #fff; font-size: 16px; font-weight: 600; }
   .topbar-divider { width: 1px; height: 20px; background: rgba(255,255,255,0.2); margin: 0 4px; }
-  .topbar-subtitle { color: rgba(255,255,255,0.5); font-size: 14px; font-weight: 400; }
-
-  /* Layout */
+  .topbar-subtitle { color: rgba(255,255,255,0.5); font-size: 14px; }
   .layout { display: flex; min-height: calc(100vh - 56px); }
-  .sidebar { width: 64px; background: #ffffff; border-right: 1px solid #e2e9f3; flex-shrink: 0; }
+  .sidebar { width: 64px; background: #fff; border-right: 1px solid #e2e9f3; flex-shrink: 0; }
   .main { flex: 1; padding: 32px; max-width: 1040px; margin: 0 auto; }
-
-  /* Page header */
   .breadcrumb { font-size: 14px; font-weight: 500; color: #2d71e8; margin-bottom: 8px; }
   .page-title { font-size: 24px; font-weight: 600; color: #0a091b; margin-bottom: 4px; }
   .page-sub { font-size: 14px; color: #637ca8; margin-bottom: 24px; }
-
-  /* Filter bar */
-  .filter-bar { background: #ffffff; border: 1px solid #e2e9f3; border-radius: 12px; padding: 16px 20px; margin-bottom: 24px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .filter-bar { background: #fff; border: 1px solid #e2e9f3; border-radius: 12px; padding: 16px 20px; margin-bottom: 24px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
   .filter-bar label { font-size: 12px; font-weight: 500; color: #637ca8; display: block; margin-bottom: 4px; }
   .filter-group { display: flex; flex-direction: column; }
   select, input[type="text"] {
     height: 40px; border: 1px solid #d0d9e8; border-radius: 96px; padding: 0 16px;
     font-family: 'Poppins', sans-serif; font-size: 14px; color: #0a091b;
-    background: #ffffff; appearance: none; cursor: pointer; outline: none;
+    background: #fff; appearance: none; cursor: pointer; outline: none;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23637ca8' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-    background-repeat: no-repeat; background-position: right 12px center; padding-right: 36px;
-    min-width: 160px;
+    background-repeat: no-repeat; background-position: right 12px center; padding-right: 36px; min-width: 160px;
   }
-  input[type="text"] { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23637ca8' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E"); padding-right: 16px; padding-left: 16px; }
+  input[type="text"] { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23637ca8' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E"); padding-right: 16px; }
   select:hover, input:hover { border-color: #637ca8; }
   select:focus, input:focus { border-color: #2d71e8; box-shadow: 0 0 0 3px rgba(45,113,232,0.12); }
-  .filter-reset { height: 40px; border: 1px solid #d0d9e8; border-radius: 96px; padding: 0 20px; background: #ffffff; font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 500; color: #637ca8; cursor: pointer; transition: all 0.15s; white-space: nowrap; }
+  .filter-reset { height: 40px; border: 1px solid #d0d9e8; border-radius: 96px; padding: 0 20px; background: #fff; font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 500; color: #637ca8; cursor: pointer; transition: all 0.15s; white-space: nowrap; }
   .filter-reset:hover { border-color: #637ca8; background: #f4f7fa; color: #3b4a68; }
-  .btn-refresh { height: 40px; border: none; border-radius: 96px; padding: 0 20px; background: #2d71e8; font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 500; color: #ffffff; cursor: pointer; transition: all 0.15s; white-space: nowrap; display: flex; align-items: center; gap: 6px; }
+  .btn-refresh { height: 40px; border: none; border-radius: 96px; padding: 0 20px; background: #2d71e8; font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 500; color: #fff; cursor: pointer; transition: all 0.15s; white-space: nowrap; display: flex; align-items: center; gap: 6px; }
   .btn-refresh:hover { background: #1c5dcd; }
   .btn-refresh:disabled { opacity: 0.6; cursor: not-allowed; }
   .btn-refresh svg { transition: transform 0.6s ease; }
   .btn-refresh.spinning svg { animation: spin 0.8s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
-  .last-updated { font-size: 12px; color: #637ca8; margin-left: auto; align-self: flex-end; padding-bottom: 2px; white-space: nowrap; }
   .error-banner { background: #fef3f2; border: 1px solid #fda29b; border-radius: 8px; padding: 10px 16px; font-size: 13px; color: #d92d20; margin-bottom: 16px; display: none; }
-
-  /* Metric cards */
   .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 24px; }
-  .metric-card { background: #ffffff; border: 1px solid #e2e9f3; border-radius: 12px; padding: 16px 20px; }
+  .metric-card { background: #fff; border: 1px solid #e2e9f3; border-radius: 12px; padding: 16px 20px; }
+  .metric-card.accent { border-left: 3px solid #2d71e8; }
   .metric-label { font-size: 12px; font-weight: 500; color: #637ca8; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
   .metric-value { font-size: 28px; font-weight: 600; color: #0a091b; line-height: 1; }
-  .metric-card.accent { border-left: 3px solid #2d71e8; }
-
-  /* Charts row */
+  .metric-sub { font-size: 11px; color: #637ca8; margin-top: 5px; }
   .charts-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
-  .card { background: #ffffff; border: 1px solid #e2e9f3; border-radius: 24px; padding: 24px; }
+  .card { background: #fff; border: 1px solid #e2e9f3; border-radius: 24px; padding: 24px; }
   .card-title { font-size: 12px; font-weight: 600; color: #637ca8; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 16px; }
-
-  /* Designer bars */
   .designer-row { margin-bottom: 12px; }
   .designer-row:last-child { margin-bottom: 0; }
   .designer-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
@@ -75,16 +60,12 @@
   .count-sup { color: #12b76a; font-weight: 500; }
   .bar-track { height: 8px; background: #f4f7fa; border-radius: 96px; overflow: hidden; }
   .bar-fill { height: 100%; border-radius: 96px; transition: width 0.4s ease; }
-
-  /* Pills */
   .pill { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 96px; font-size: 12px; font-weight: 500; }
   .pill-imp { background: #eff5ff; color: #2d71e8; }
   .pill-sup { background: #ecfdf3; color: #027a48; }
   .pill-menu-yes { background: #fffaeb; color: #b54708; }
   .pill-menu-no { background: #f4f7fa; color: #637ca8; }
-
-  /* Table */
-  .table-card { background: #ffffff; border: 1px solid #e2e9f3; border-radius: 24px; padding: 24px; }
+  .table-card { background: #fff; border: 1px solid #e2e9f3; border-radius: 24px; padding: 24px; }
   .table-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
   .table-scroll { overflow-y: auto; max-height: 380px; border-radius: 12px; border: 1px solid #e2e9f3; }
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
@@ -93,20 +74,14 @@
   tbody tr:last-child td { border-bottom: none; }
   tbody tr:hover td { background: #f4f7fa; }
   .row-count { font-size: 13px; color: #637ca8; }
-
-  /* Avatar */
   .avatar { width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; flex-shrink: 0; }
   .designer-cell { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
-
-  /* Avatar colors */
-  .av-eder   { background: #eff5ff; color: #2d71e8; }
-  .av-marco  { background: #ecfdf3; color: #027a48; }
+  .av-eder { background: #eff5ff; color: #2d71e8; }
+  .av-marco { background: #ecfdf3; color: #027a48; }
   .av-miriam { background: #fffaeb; color: #b54708; }
-  .av-diego  { background: #fef3f2; color: #d92d20; }
+  .av-diego { background: #fef3f2; color: #d92d20; }
   .av-javier { background: #e8dff5; color: #6941c6; }
   .av-plinio { background: #f4f7fa; color: #3b4a68; }
-
-  /* Responsive */
   @media (max-width: 720px) {
     .charts-row { grid-template-columns: 1fr; }
     .main { padding: 16px; }
@@ -116,7 +91,6 @@
 </head>
 <body>
 
-<!-- Topbar -->
 <header class="topbar">
   <div class="topbar-logo">
     <svg viewBox="0 0 24 24" fill="white" fill-rule="evenodd" xmlns="http://www.w3.org/2000/svg" style="width:24px;height:24px;"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 5.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Z"/></svg>
@@ -128,7 +102,6 @@
 
 <div class="layout">
   <nav class="sidebar"></nav>
-
   <main class="main">
     <p class="breadcrumb">Website Design & Development</p>
     <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:4px;">
@@ -139,106 +112,44 @@
       </button>
     </div>
     <p class="page-sub" id="dateRange">Loading...</p>
-    <div class="error-banner" id="errorBanner">Could not connect to the data source. Showing cached data.</div>
+    <div class="error-banner" id="errorBanner"></div>
 
-    <!-- Filters -->
     <div class="filter-bar">
-      <div class="filter-group">
-        <label>Designer</label>
-        <select id="filterDesigner"><option value="all">All designers</option></select>
-      </div>
-      <div class="filter-group">
-        <label>Type</label>
-        <select id="filterType">
-          <option value="all">All types</option>
-          <option value="Implementation">Implementation</option>
-          <option value="Support">Support</option>
-        </select>
-      </div>
-      <div class="filter-group">
-        <label>Date range</label>
-        <select id="filterDate">
-          <option value="all">All time</option>
-          <option value="week">Last week</option>
-          <option value="month">This month</option>
-          <option value="lastmonth">Last month</option>
-          <option value="lastquarter">Last quarter</option>
-        </select>
-      </div>
-      <div class="filter-group">
-        <label>Menu update</label>
-        <select id="filterMenu">
-          <option value="all">Any</option>
-          <option value="Yes">Yes</option>
-          <option value="No">No</option>
-        </select>
-      </div>
-      <div class="filter-group">
-        <label>Search business</label>
-        <input type="text" id="searchInput" placeholder="Type to search...">
-      </div>
-      <div class="filter-group" style="justify-content: flex-end; margin-top: auto;">
-        <button class="filter-reset" onclick="resetFilters()">Reset filters</button>
-      </div>
+      <div class="filter-group"><label>Designer</label><select id="filterDesigner"><option value="all">All designers</option></select></div>
+      <div class="filter-group"><label>Type</label><select id="filterType"><option value="all">All types</option><option value="Implementation">Implementation</option><option value="Support">Support</option></select></div>
+      <div class="filter-group"><label>Date range</label><select id="filterDate"><option value="all">All time</option><option value="week">Last week</option><option value="month">This month</option><option value="lastmonth">Last month</option><option value="lastquarter">Last quarter</option></select></div>
+      <div class="filter-group"><label>Menu update</label><select id="filterMenu"><option value="all">Any</option><option value="Yes">Yes</option><option value="No">No</option></select></div>
+      <div class="filter-group"><label>Search business</label><input type="text" id="searchInput" placeholder="Type to search..."></div>
+      <div class="filter-group" style="justify-content:flex-end;margin-top:auto;"><button class="filter-reset" onclick="resetFilters()">Reset filters</button></div>
     </div>
 
-    <!-- Metrics -->
     <div class="metrics-grid">
-      <div class="metric-card accent">
-        <p class="metric-label">Total revisions</p>
-        <p class="metric-value" id="mTotal">—</p>
+      <div class="metric-card accent"><p class="metric-label">Total revisions</p><p class="metric-value" id="mTotal">—</p></div>
+      <div class="metric-card"><p class="metric-label">Implementation</p><p class="metric-value" id="mImp" style="color:#2d71e8;">—</p></div>
+      <div class="metric-card"><p class="metric-label">Support</p><p class="metric-value" id="mSup" style="color:#12b76a;">—</p></div>
+      <div class="metric-card"><p class="metric-label">Menu updates</p><p class="metric-value" id="mMenu" style="color:#f79009;">—</p></div>
+      <div class="metric-card"><p class="metric-label">Designers active</p><p class="metric-value" id="mDes">—</p></div>
+      <div class="metric-card">
+        <p class="metric-label">Avg time · no menu</p>
+        <p class="metric-value" id="mAvgNoMenu" style="color:#6941c6;">—</p>
+        <p class="metric-sub" id="mAvgNoMenuSub"></p>
       </div>
       <div class="metric-card">
-        <p class="metric-label">Implementation</p>
-        <p class="metric-value" id="mImp" style="color:#2d71e8;">—</p>
-      </div>
-      <div class="metric-card">
-        <p class="metric-label">Support</p>
-        <p class="metric-value" id="mSup" style="color:#12b76a;">—</p>
-      </div>
-      <div class="metric-card">
-        <p class="metric-label">Menu updates</p>
-        <p class="metric-value" id="mMenu" style="color:#f79009;">—</p>
-      </div>
-      <div class="metric-card">
-        <p class="metric-label">Designers active</p>
-        <p class="metric-value" id="mDes">—</p>
+        <p class="metric-label">Avg time · menu update</p>
+        <p class="metric-value" id="mAvgMenu" style="color:#f79009;">—</p>
+        <p class="metric-sub" id="mAvgMenuSub"></p>
       </div>
     </div>
 
-    <!-- Charts -->
     <div class="charts-row">
-      <div class="card">
-        <p class="card-title">By designer</p>
-        <div id="designerBars"></div>
-      </div>
-      <div class="card">
-        <p class="card-title">Daily volume</p>
-        <div style="position:relative;height:220px;">
-          <canvas id="volumeChart" role="img" aria-label="Daily revision volume bar chart">Daily revisions by date.</canvas>
-        </div>
-      </div>
+      <div class="card"><p class="card-title">By designer</p><div id="designerBars"></div></div>
+      <div class="card"><p class="card-title">Daily volume</p><div style="position:relative;height:220px;"><canvas id="volumeChart" role="img" aria-label="Daily revision volume">Daily revisions by date.</canvas></div></div>
     </div>
 
-    <!-- Table -->
     <div class="table-card">
-      <div class="table-header">
-        <p class="card-title" style="margin-bottom:0;">Revision log</p>
-        <span class="row-count" id="rowCount"></span>
-      </div>
+      <div class="table-header"><p class="card-title" style="margin-bottom:0;">Revision log</p><span class="row-count" id="rowCount"></span></div>
       <div class="table-scroll">
-        <table>
-          <thead>
-            <tr>
-              <th>Designer</th>
-              <th>Business</th>
-              <th>Type</th>
-              <th>Menu update</th>
-              <th>Date</th>
-            </tr>
-          </thead>
-          <tbody id="tableBody"></tbody>
-        </table>
+        <table><thead><tr><th>Designer</th><th>Business</th><th>Type</th><th>Menu update</th><th>Date</th></tr></thead><tbody id="tableBody"></tbody></table>
       </div>
     </div>
   </main>
@@ -247,19 +158,12 @@
 <script>
 const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyceJ9LXnaFbUV9kJ-azR86TesCrV9ZcA2WtfkLLDUW5PSj94Oe9Ot4sUBbmxnQxHiv/exec';
 
-
-
 const AVATAR_CLASSES = {
-  'Eder Moreno': 'av-eder',
-  'Marco Garcia': 'av-marco',
-  'Miriam Galindo': 'av-miriam',
-  'Diego Diaz': 'av-diego',
-  'Javier Perez': 'av-javier',
-  'Plinio Ramirez': 'av-plinio'
+  'Eder Moreno':'av-eder','Marco Garcia':'av-marco','Miriam Galindo':'av-miriam',
+  'Diego Diaz':'av-diego','Javier Perez':'av-javier','Plinio Ramirez':'av-plinio'
 };
 
-let data = [];
-let designers = [];
+let data = [], designers = [];
 
 function parseSheetRow(row) {
   return {
@@ -273,115 +177,115 @@ function parseSheetRow(row) {
 
 function updateDesignerFilter() {
   const sel = document.getElementById('filterDesigner');
-  const current = sel.value;
+  const cur = sel.value;
   sel.innerHTML = '<option value="all">All designers</option>';
   designers.forEach(d => { const o = document.createElement('option'); o.value = d; o.textContent = d.replace('@',''); sel.appendChild(o); });
-  sel.value = designers.includes(current) ? current : 'all';
+  sel.value = designers.includes(cur) ? cur : 'all';
 }
 
 function updateDateRange() {
   const dates = data.map(r => r.date).filter(d => !isNaN(d));
   if (!dates.length) return;
-  const minDate = new Date(Math.min(...dates));
-  const maxDate = new Date(Math.max(...dates));
+  const min = new Date(Math.min(...dates)), max = new Date(Math.max(...dates));
   document.getElementById('dateRange').textContent =
-    minDate.toLocaleDateString('en-US', {month:'long', day:'numeric'}) + ' – ' +
-    maxDate.toLocaleDateString('en-US', {month:'long', day:'numeric', year:'numeric'}) +
-    '  ·  Last updated ' + new Date().toLocaleTimeString('en-US', {hour:'numeric', minute:'2-digit'});
+    min.toLocaleDateString('en-US',{month:'long',day:'numeric'}) + ' – ' +
+    max.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}) +
+    '  ·  Last updated ' + new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
 }
 
-async function fetchData() {
+function fetchData() {
   const btn = document.getElementById('refreshBtn');
-  const errorBanner = document.getElementById('errorBanner');
-  btn.classList.add('spinning');
-  btn.disabled = true;
-  errorBanner.style.display = 'none';
-
-  const callbackName = 'wddCallback_' + Date.now();
-  const timeout = setTimeout(() => {
-    cleanup();
-    showError('Request timed out. Check your Apps Script deployment.');
-  }, 10000);
-
-  function cleanup() {
-    delete window[callbackName];
-    const s = document.getElementById('jsonp-script');
-    if (s) s.remove();
-    clearTimeout(timeout);
-    btn.classList.remove('spinning');
-    btn.disabled = false;
-  }
-
-  function showError(msg) {
-    errorBanner.textContent = msg;
-    errorBanner.style.display = 'block';
-    document.getElementById('dateRange').textContent = 'Unable to load data';
-  }
-
-  window[callbackName] = function(json) {
+  const banner = document.getElementById('errorBanner');
+  btn.classList.add('spinning'); btn.disabled = true; banner.style.display = 'none';
+  const cb = 'wdd_' + Date.now();
+  const timerId = setTimeout(() => { cleanup(); showError('Request timed out.'); }, 10000);
+  function cleanup() { delete window[cb]; const s = document.getElementById('_jsnp'); if (s) s.remove(); clearTimeout(timerId); btn.classList.remove('spinning'); btn.disabled = false; }
+  function showError(msg) { banner.textContent = msg; banner.style.display = 'block'; document.getElementById('dateRange').textContent = 'Unable to load data'; }
+  window[cb] = function(json) {
     cleanup();
     try {
       data = json.map(parseSheetRow).filter(r => r.designer && !isNaN(r.date));
       designers = [...new Set(data.map(d => d.designer))].sort();
-      updateDesignerFilter();
-      updateDateRange();
-      render();
-      errorBanner.style.display = 'none';
-    } catch(e) {
-      showError('Data loaded but could not be parsed: ' + e.message);
-    }
+      updateDesignerFilter(); updateDateRange(); render();
+    } catch(e) { showError('Parse error: ' + e.message); }
   };
-
-  const script = document.createElement('script');
-  script.id = 'jsonp-script';
-  script.src = APPS_SCRIPT_URL + '?callback=' + callbackName;
-  script.onerror = () => { cleanup(); showError('Could not reach Apps Script. Make sure it is deployed with "Anyone" access.'); };
-  document.body.appendChild(script);
+  const s = document.createElement('script');
+  s.id = '_jsnp';
+  s.src = APPS_SCRIPT_URL + '?callback=' + cb;
+  s.onerror = () => { cleanup(); showError('Could not reach Apps Script. Make sure you are signed into your SpotOn Google account.'); };
+  document.body.appendChild(s);
 }
 
-// Init — JSONP bypasses CORS limitations of Apps Script
-fetchData();
+// --- Avg time calculation ---
+function fmtMins(mins) {
+  if (mins === null || isNaN(mins)) return '—';
+  if (mins < 60) return Math.round(mins) + ' min';
+  const h = Math.floor(mins / 60), m = Math.round(mins % 60);
+  return h + 'h' + (m > 0 ? ' ' + m + 'm' : '');
+}
+
+function calcAvgTimes(filtered) {
+  // Group entries by designer + calendar day, then measure gaps between consecutive entries
+  // Only gaps under 3 hours are counted (excludes overnight/long breaks between sessions)
+  const sessions = {};
+  filtered.forEach(r => {
+    const key = r.designer + '|' + r.date.toDateString();
+    if (!sessions[key]) sessions[key] = [];
+    sessions[key].push(r);
+  });
+
+  const gapsMenu = [], gapsNoMenu = [];
+  Object.values(sessions).forEach(entries => {
+    const sorted = entries.slice().sort((a, b) => a.date - b.date);
+    for (let i = 1; i < sorted.length; i++) {
+      const gapMins = (sorted[i].date - sorted[i-1].date) / 60000;
+      if (gapMins > 0 && gapMins < 180) {
+        // Attribute gap to the current entry's menu type
+        if (sorted[i].menu === 'Yes') gapsMenu.push(gapMins);
+        else gapsNoMenu.push(gapMins);
+      }
+    }
+  });
+
+  const avg = arr => arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : null;
+  return {
+    menu:   { avg: avg(gapsMenu),   n: gapsMenu.length },
+    noMenu: { avg: avg(gapsNoMenu), n: gapsNoMenu.length }
+  };
+}
 
 let volChart = null;
-
-function getInitials(name) {
-  return name.split(' ').map(n => n[0]).join('').substring(0,2).toUpperCase();
-}
-
-function getAvatarClass(designer) {
-  const name = designer.replace('@','').trim();
-  return AVATAR_CLASSES[name] || 'av-plinio';
-}
+function getInitials(n) { return n.split(' ').map(x => x[0]).join('').substring(0,2).toUpperCase(); }
+function getAv(d) { return AVATAR_CLASSES[d.replace('@','').trim()] || 'av-plinio'; }
 
 function getFiltered() {
   const des = document.getElementById('filterDesigner').value;
   const typ = document.getElementById('filterType').value;
   const dat = document.getElementById('filterDate').value;
   const menu = document.getElementById('filterMenu').value;
-  const search = document.getElementById('searchInput').value.toLowerCase();
-  const now = new Date('2026-04-30T23:59:59');
+  const sr = document.getElementById('searchInput').value.toLowerCase();
+  const now = new Date();
   return data.filter(r => {
     if (des !== 'all' && r.designer !== des) return false;
     if (typ !== 'all' && r.type !== typ) return false;
     if (menu !== 'all' && r.menu !== menu) return false;
-    if (search && !r.business.toLowerCase().includes(search)) return false;
+    if (sr && !r.business.toLowerCase().includes(sr)) return false;
     if (dat === 'week') {
-      const dow = now.getDay(); // 0=Sun,1=Mon...
-      const daysSinceLastMon = (dow === 0 ? 7 : dow) + 6; // days back to last Monday
-      const lastMon = new Date(now); lastMon.setDate(now.getDate() - daysSinceLastMon); lastMon.setHours(0,0,0,0);
+      const dow = now.getDay();
+      const lastMon = new Date(now); lastMon.setDate(now.getDate() - (dow === 0 ? 7 : dow) - 6); lastMon.setHours(0,0,0,0);
       const lastSun = new Date(lastMon); lastSun.setDate(lastMon.getDate() + 6); lastSun.setHours(23,59,59,999);
       if (r.date < lastMon || r.date > lastSun) return false;
     }
-    if (dat === 'month') { if (r.date.getMonth() !== now.getMonth() || r.date.getFullYear() !== now.getFullYear()) return false; }
+    if (dat === 'month' && (r.date.getMonth() !== now.getMonth() || r.date.getFullYear() !== now.getFullYear())) return false;
     if (dat === 'lastmonth') {
-      const lm = new Date(now.getFullYear(), now.getMonth() - 1, 1);
-      const lmEnd = new Date(now.getFullYear(), now.getMonth(), 0, 23, 59, 59, 999);
+      const lm = new Date(now.getFullYear(), now.getMonth()-1, 1);
+      const lmEnd = new Date(now.getFullYear(), now.getMonth(), 0, 23,59,59,999);
       if (r.date < lm || r.date > lmEnd) return false;
     }
     if (dat === 'lastquarter') {
-      const q = Math.floor(now.getMonth() / 3);
-      const lqStart = new Date(now.getFullYear(), (q - 1) * 3, 1);
-      const lqEnd = new Date(now.getFullYear(), q * 3, 0, 23, 59, 59, 999);
+      const q = Math.floor(now.getMonth()/3);
+      const lqStart = new Date(now.getFullYear(), (q-1)*3, 1);
+      const lqEnd = new Date(now.getFullYear(), q*3, 0, 23,59,59,999);
       if (r.date < lqStart || r.date > lqEnd) return false;
     }
     return true;
@@ -396,82 +300,50 @@ function render() {
   document.getElementById('mMenu').textContent = f.filter(r => r.menu === 'Yes').length;
   document.getElementById('mDes').textContent = new Set(f.map(r => r.designer)).size;
 
+  // Avg time metrics
+  const times = calcAvgTimes(f);
+  document.getElementById('mAvgNoMenu').textContent = fmtMins(times.noMenu.avg);
+  document.getElementById('mAvgNoMenuSub').textContent = times.noMenu.n > 0 ? 'from ' + times.noMenu.n + ' intervals' : 'not enough data';
+  document.getElementById('mAvgMenu').textContent = fmtMins(times.menu.avg);
+  document.getElementById('mAvgMenuSub').textContent = times.menu.n > 0 ? 'from ' + times.menu.n + ' intervals' : 'not enough data';
+
   // Designer bars
-  const dCounts = {};
-  designers.forEach(d => dCounts[d] = {imp:0, sup:0});
-  f.forEach(r => { if (dCounts[r.designer]) { r.type==='Implementation' ? dCounts[r.designer].imp++ : dCounts[r.designer].sup++; } });
-  const maxD = Math.max(...Object.values(dCounts).map(v => v.imp+v.sup), 1);
+  const dC = {};
+  designers.forEach(d => dC[d] = {imp:0,sup:0});
+  f.forEach(r => { if (dC[r.designer]) { r.type==='Implementation' ? dC[r.designer].imp++ : dC[r.designer].sup++; } });
+  const maxD = Math.max(...Object.values(dC).map(v => v.imp+v.sup), 1);
   document.getElementById('designerBars').innerHTML = designers.map(d => {
-    const total = dCounts[d].imp + dCounts[d].sup;
-    const pct = Math.round((total/maxD)*100);
-    const impPct = total ? Math.round((dCounts[d].imp/total)*100) : 0;
-    const name = d.replace('@','');
-    const av = getAvatarClass(d);
-    const initials = getInitials(name);
-    return `<div class="designer-row">
-      <div class="designer-meta">
-        <div style="display:flex;align-items:center;gap:8px;">
-          <div class="avatar ${av}">${initials}</div>
-          <span class="designer-name">${name}</span>
-        </div>
-        <div class="designer-counts">
-          <span class="count-imp">${dCounts[d].imp} impl</span>
-          <span class="count-sup">${dCounts[d].sup} supp</span>
-          <span style="color:#0a091b;font-weight:600;">${total}</span>
-        </div>
-      </div>
-      <div class="bar-track">
-        <div class="bar-fill" style="width:${pct}%;background:linear-gradient(to right,#2d71e8 ${impPct}%,#12b76a ${impPct}%)"></div>
-      </div>
-    </div>`;
+    const t = dC[d].imp + dC[d].sup;
+    const p = Math.round((t/maxD)*100);
+    const ip = t ? Math.round((dC[d].imp/t)*100) : 0;
+    const n = d.replace('@','');
+    return `<div class="designer-row"><div class="designer-meta"><div style="display:flex;align-items:center;gap:8px;"><div class="avatar ${getAv(d)}">${getInitials(n)}</div><span class="designer-name">${n}</span></div><div class="designer-counts"><span class="count-imp">${dC[d].imp} impl</span><span class="count-sup">${dC[d].sup} supp</span><span style="color:#0a091b;font-weight:600;">${t}</span></div></div><div class="bar-track"><div class="bar-fill" style="width:${p}%;background:linear-gradient(to right,#2d71e8 ${ip}%,#12b76a ${ip}%)"></div></div></div>`;
   }).join('');
 
   // Volume chart
-  const dayMap = {};
-  f.forEach(r => {
-    const key = r.date.toLocaleDateString('en-US', {month:'short', day:'numeric'});
-    dayMap[key] = (dayMap[key]||0)+1;
-  });
-  const allDays = [...new Set(data.map(r => r.date.toLocaleDateString('en-US', {month:'short', day:'numeric'})))]
-    .sort((a,b) => new Date(a+', 2026') - new Date(b+', 2026'));
-  const chartVals = allDays.map(d => dayMap[d]||0);
-
+  const dm = {};
+  f.forEach(r => { const k = r.date.toLocaleDateString('en-US',{month:'short',day:'numeric'}); dm[k] = (dm[k]||0)+1; });
+  const allD = [...new Set(data.map(r => r.date.toLocaleDateString('en-US',{month:'short',day:'numeric'})))].sort((a,b) => new Date(a) - new Date(b));
   if (volChart) volChart.destroy();
   volChart = new Chart(document.getElementById('volumeChart'), {
     type: 'bar',
-    data: { labels: allDays, datasets: [{ data: chartVals, backgroundColor: '#2d71e8', borderRadius: 4, borderSkipped: false }] },
-    options: {
-      responsive: true, maintainAspectRatio: false,
-      plugins: { legend: { display: false } },
-      scales: {
-        x: { ticks: { font: { family: 'Poppins', size: 10 }, color: '#637ca8', autoSkip: true, maxRotation: 45 }, grid: { display: false }, border: { display: false } },
-        y: { ticks: { font: { family: 'Poppins', size: 10 }, color: '#637ca8' }, grid: { color: '#e2e9f3' }, border: { display: false } }
-      }
-    }
+    data: {labels: allD, datasets: [{data: allD.map(d => dm[d]||0), backgroundColor: '#2d71e8', borderRadius: 4, borderSkipped: false}]},
+    options: {responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}},
+      scales:{x:{ticks:{font:{family:'Poppins',size:10},color:'#637ca8',autoSkip:true,maxRotation:45},grid:{display:false},border:{display:false}},
+              y:{ticks:{font:{family:'Poppins',size:10},color:'#637ca8'},grid:{color:'#e2e9f3'},border:{display:false}}}}
   });
 
   // Table
-  const sorted = [...f].sort((a,b) => b.date - a.date);
-  document.getElementById('rowCount').textContent = sorted.length + ' entries';
-  document.getElementById('tableBody').innerHTML = sorted.map(r => {
-    const name = r.designer.replace('@','');
-    const av = getAvatarClass(r.designer);
-    const initials = getInitials(name);
-    return `<tr>
-      <td><div class="designer-cell"><div class="avatar ${av}">${initials}</div>${name}</div></td>
-      <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${r.business}</td>
-      <td><span class="pill ${r.type==='Implementation'?'pill-imp':'pill-sup'}">${r.type}</span></td>
-      <td><span class="pill ${r.menu==='Yes'?'pill-menu-yes':'pill-menu-no'}">${r.menu==='Yes' ? 'Yes' : 'No'}</span></td>
-      <td style="color:#637ca8;white-space:nowrap;">${r.date.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}</td>
-    </tr>`;
+  const srt = [...f].sort((a,b) => b.date - a.date);
+  document.getElementById('rowCount').textContent = srt.length + ' entries';
+  document.getElementById('tableBody').innerHTML = srt.map(r => {
+    const n = r.designer.replace('@','');
+    return `<tr><td><div class="designer-cell"><div class="avatar ${getAv(r.designer)}">${getInitials(n)}</div>${n}</div></td><td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${r.business}</td><td><span class="pill ${r.type==='Implementation'?'pill-imp':'pill-sup'}">${r.type}</span></td><td><span class="pill ${r.menu==='Yes'?'pill-menu-yes':'pill-menu-no'}">${r.menu==='Yes'?'Yes':'No'}</span></td><td style="color:#637ca8;white-space:nowrap;">${r.date.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}</td></tr>`;
   }).join('');
 }
 
 function resetFilters() {
-  document.getElementById('filterDesigner').value = 'all';
-  document.getElementById('filterType').value = 'all';
-  document.getElementById('filterDate').value = 'all';
-  document.getElementById('filterMenu').value = 'all';
+  ['filterDesigner','filterType','filterDate','filterMenu'].forEach(id => document.getElementById(id).value = 'all');
   document.getElementById('searchInput').value = '';
   render();
 }
@@ -480,6 +352,7 @@ function resetFilters() {
   document.getElementById(id).addEventListener('change', render)
 );
 document.getElementById('searchInput').addEventListener('input', render);
+fetchData();
 </script>
 </body>
 </html>
